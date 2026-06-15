@@ -29,29 +29,29 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>পণ্য</h4>
           <ul>
-            <li><a href="/ben/গরু-জবাই-সরঞ্জাম">গরু জবাই</a></li>
-            <li><a href="/ben/ছোট-পশু-জবাই-সরঞ্জাম">ছোট পশু জবাই</a></li>
-            <li><a href="/ben/কাটিং-ও-প্যাকেজিং">কাটিং ও প্যাকেজিং</a></li>
-            <li><a href="/ben/স্বাস্থ্যবিধি-সরঞ্জাম">স্বাস্থ্যবিধি সরঞ্জাম</a></li>
-            <li><a href="/ben/কাটিং-ও-প্যাকেজিং">কাটিং সরঞ্জাম</a></li>
+            <li><a href="/ben/cattle-slaughter-equipment">গরু জবাই</a></li>
+            <li><a href="/ben/small-ruminant-slaughter-equipment">ছোট পশু জবাই</a></li>
+            <li><a href="/ben/slaughter-products">জবাই পণ্য</a></li>
+            <li><a href="/ben/hygiene-equipment">স্বাস্থ্যবিধি সরঞ্জাম</a></li>
+            <li><a href="/ben/deboning-packaging">কাটিং সরঞ্জাম</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>কোম্পানি</h4>
           <ul>
-            <li><a href="/ben/আমাদের-সম্পর্কে">আমাদের সম্পর্কে</a></li>
-            <li><a href="/ben/রেফারেন্স">রেফারেন্স</a></li>
-            <li><a href="/ben/গ্যালারি">গ্যালারি</a></li>
-            <li><a href="/ben/ব্লগ">ব্লগ</a></li>
+            <li><a href="/ben/about-us">আমাদের সম্পর্কে</a></li>
+            <li><a href="/ben/references">রেফারেন্স</a></li>
+            <li><a href="/ben/gallery">গ্যালারি</a></li>
+            <li><a href="/ben/blog">ব্লগ</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>সহায়তা</h4>
           <ul>
-            <li><a href="/ben/যোগাযোগ">যোগাযোগ</a></li>
-            <li><a href="/ben/রেফারেন্স">রেফারেন্স</a></li>
+            <li><a href="/ben/contact">যোগাযোগ</a></li>
+            <li><a href="/ben/references">রেফারেন্স</a></li>
             <li><a href="/sitemap.xml">সাইটম্যাপ</a></li>
           </ul>
         </div>

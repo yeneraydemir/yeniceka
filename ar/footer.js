@@ -29,29 +29,29 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>المنتجات</h4>
           <ul>
-            <li><a href="/ar/معدات-ذبح-الأبقار">ذبح الأبقار</a></li>
-            <li><a href="/ar/معدات-ذبح-الأغنام">ذبح الأغنام</a></li>
-            <li><a href="/dairesel-kesim-makinesi">آلة الذبح الدائرية</a></li>
-            <li><a href="/ar/معدات-النظافة">معدات النظافة</a></li>
-            <li><a href="/ar/معدات-التقطيع-والتغليف">معدات التقطيع</a></li>
+            <li><a href="/ar/cattle-slaughter-equipment">ذبح الأبقار</a></li>
+            <li><a href="/ar/small-ruminant-slaughter-equipment">ذبح الأغنام</a></li>
+            <li><a href="/ar/slaughter-products">منتجات الذبح</a></li>
+            <li><a href="/ar/hygiene-equipment">معدات النظافة</a></li>
+            <li><a href="/ar/deboning-packaging">معدات التقطيع</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>الشركة</h4>
           <ul>
-            <li><a href="/ar/من-نحن">من نحن</a></li>
-            <li><a href="/ar/المراجع">المراجع</a></li>
-            <li><a href="/ar/المعرض">المعرض</a></li>
-            <li><a href="/ar/المدونة">المدونة</a></li>
+            <li><a href="/ar/about-us">من نحن</a></li>
+            <li><a href="/ar/references">المراجع</a></li>
+            <li><a href="/ar/gallery">المعرض</a></li>
+            <li><a href="/ar/blog">المدونة</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>الدعم</h4>
           <ul>
-            <li><a href="/ar/اتصل-بنا">اتصل بنا</a></li>
-            <li><a href="/ar/المراجع">المراجع</a></li>
+            <li><a href="/ar/contact">اتصل بنا</a></li>
+            <li><a href="/ar/references">المراجع</a></li>
             <li><a href="/sitemap.xml">خريطة الموقع</a></li>
           </ul>
         </div>

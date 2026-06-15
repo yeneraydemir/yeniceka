@@ -318,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <li><a href="${urlFor("refs")}">${t("Referanslar", "References", "Референсы", "المراجع", "রেফারেন্স")}</a></li>
         <li><a href="${urlFor("gallery")}">${t("Galeri", "Gallery", "Галерея", "المعرض", "গ্যালারি")}</a></li>
-        <li><a href="${urlFor("blog")}">Blog</a></li>
+        <li><a href="${urlFor("blog")}">ব্লগ</a></li>
         <li><a href="${urlFor("contact")}">${t("İletişim", "Contact", "Контакты", "اتصل بنا", "যোগাযোগ")}</a></li>
       </ul>
 

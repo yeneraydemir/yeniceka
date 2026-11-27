@@ -117,13 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ar: "/ar/deboning-packaging",
       ben: "/ben/deboning-packaging"
     },
-    product_coldroom: {
-      tr: "/soguk-oda-mezbaha",
-      en: "/soguk-oda-mezbaha",
-      ru: "/soguk-oda-mezbaha",
-      ar: "/soguk-oda-mezbaha",
-      ben: "/soguk-oda-mezbaha"
-    },
     product_brisket_saw: {
       tr: "/dos-acma-testeresi",
       en: "/en/brisket-opening-saw",
@@ -153,6 +146,21 @@ document.addEventListener("DOMContentLoaded", () => {
       tr: "/kucuk-olcekli-mezbaha-tesisi",
       en: "/en/small-scale-slaughterhouse-facility"
     },
+    product_coldroom: {
+      tr: "/soguk-oda-mezbaha",
+      ar: "/ar/cold-room-slaughterhouse",
+      ben: "/ben/cold-room-slaughterhouse"
+    },
+    product_circular: {
+      tr: "/dairesel-kesim-makinesi",
+      ar: "/ar/circular-slaughter-machine",
+      ben: "/ben/circular-slaughter-machine"
+    },
+    facility_sacrificial: {
+      tr: "/kurban-kesim-tesisleri",
+      ar: "/ar/sacrificial-slaughter-facilities",
+      ben: "/ben/sacrificial-slaughter-facilities"
+    },
     facility_industrial: {
       tr: "/endustriyel-mezbaha-tesisi-kurulumu",
       en: "/en/industrial-slaughterhouse-facility",
@@ -162,6 +170,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // slug (dosya adı) -> PAGE_MAP key'i
   const SLUG_TO_KEY = {
+    "soguk-oda-mezbaha": "product_coldroom",
+    "cold-room-slaughterhouse": "product_coldroom",
+    "dairesel-kesim-makinesi": "product_circular",
+    "circular-slaughter-machine": "product_circular",
+    "kurban-kesim-tesisleri": "facility_sacrificial",
+    "sacrificial-slaughter-facilities": "facility_sacrificial",
     index: "home",
 
     // TR
@@ -175,7 +189,6 @@ document.addEventListener("DOMContentLoaded", () => {
     "kucukbas-kesim-ekipmanlari": "product_small",
     "kurban-kesim-hijyen-ekipmanlari": "product_hygiene",
     "kurban-kesim-parcalama-ekipmanlari": "product_deboning",
-    "soguk-oda-mezbaha": "product_coldroom",
     "dos-acma-testeresi": "product_brisket_saw",
     "mezbaha-sistemleri-nedir": "article_systems",
     "kurban-kesim-hat-akis-plani": "article_flow",

@@ -54,6 +54,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Tek bir "pageKey" üzerinden tüm dillerin URL'lerini yönetiyoruz
   const PAGE_MAP = {
+    article_equipment: {
+      tr: "/mezbaha-ekipmanlari-listesi",
+      en: "/en/slaughterhouse-equipment-list",
+      ru: "/ru/oborudovanie-dlya-boyni",
+      ar: "/ar/slaughterhouse-equipment-list",
+      ben: "/ben/slaughterhouse-equipment-list"
+    },
+    article_cost: {
+      tr: "/mezbaha-kurulum-maliyeti",
+      en: "/en/slaughterhouse-cost",
+      ru: "/ru/stoimost-stroitelstva-boyni",
+      ar: "/ar/slaughterhouse-cost",
+      ben: "/ben/slaughterhouse-cost"
+    },
+    article_approval: {
+      tr: "/kesimhane-onay-belgesi",
+      en: "/en/slaughterhouse-license-and-approval",
+      ru: "/ru/razreshenie-na-boynyu",
+      ar: "/ar/slaughterhouse-license-and-approval",
+      ben: "/ben/slaughterhouse-license-and-approval"
+    },
+    article_mobile: {
+      tr: "/mobil-mezbaha",
+      en: "/en/mobile-modular-slaughterhouse",
+      ru: "/ru/mobilnaya-modulnaya-boynya",
+      ar: "/ar/mobile-modular-slaughterhouse",
+      ben: "/ben/mobile-modular-slaughterhouse"
+    },
+    article_supplier: {
+      tr: "/mezbaha-ekipmani-firmasi-nasil-secilir",
+      en: "/en/how-to-choose-a-slaughterhouse-equipment-supplier",
+      ru: "/ru/kak-vybrat-postavshchika-oborudovaniya-dlya-boyni",
+      ar: "/ar/how-to-choose-a-slaughterhouse-equipment-supplier",
+      ben: "/ben/how-to-choose-a-slaughterhouse-equipment-supplier"
+    },
     article_setup: {
       tr: "/mezbaha-nasil-kurulur",
       en: "/en/how-to-set-up-a-slaughterhouse",
@@ -230,6 +265,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // slug (dosya adı) -> PAGE_MAP key'i
   const SLUG_TO_KEY = {
+    "mezbaha-ekipmanlari-listesi": "article_equipment",
+    "slaughterhouse-equipment-list": "article_equipment",
+    "oborudovanie-dlya-boyni": "article_equipment",
+    "mezbaha-kurulum-maliyeti": "article_cost",
+    "slaughterhouse-cost": "article_cost",
+    "stoimost-stroitelstva-boyni": "article_cost",
+    "kesimhane-onay-belgesi": "article_approval",
+    "slaughterhouse-license-and-approval": "article_approval",
+    "razreshenie-na-boynyu": "article_approval",
+    "mobil-mezbaha": "article_mobile",
+    "mobile-modular-slaughterhouse": "article_mobile",
+    "mobilnaya-modulnaya-boynya": "article_mobile",
+    "mezbaha-ekipmani-firmasi-nasil-secilir": "article_supplier",
+    "how-to-choose-a-slaughterhouse-equipment-supplier": "article_supplier",
+    "kak-vybrat-postavshchika-oborudovaniya-dlya-boyni": "article_supplier",
     "mezbaha-nasil-kurulur": "article_setup",
     "how-to-set-up-a-slaughterhouse": "article_setup",
     "kak-otkryt-boynyu": "article_setup",

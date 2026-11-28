@@ -1,129 +1,67 @@
-// /assets/js/footer.js  (TR + EN + RU uyumlu, absolute path, canonical URL)
-
+// Footer (tr) — koyu zemin, pill bağlantılar, silik CEKA yazısı
 document.addEventListener("DOMContentLoaded", () => {
-  const LANG_CODES = ["en", "ru"];
-
-  const detectLang = () => {
-    const parts = location.pathname.split("/").filter(Boolean);
-    const first = parts[0];
-    return LANG_CODES.includes(first) ? first : "tr";
-  };
-
-  const CURRENT_LANG = detectLang();
-
-  // Footer linklerini dile göre map'liyoruz (navbars.js ile uyumlu)
-  const URLS = {
-    home: { tr: "/", en: "/en/", ru: "/ru/" },
-
-    // ürün sayfaları
-    product_cattle: {
-      tr: "/buyukbas-kesim-ekipmanlari",
-      en: "/en/cattle-slaughter-equipment",
-      ru: "/ru/oborudovanie-dlya-zaboya-krs",
-    },
-    product_small: {
-      tr: "/kucukbas-kesim-ekipmanlari",
-      en: "/en/small-ruminant-slaughter-equipment",
-      ru: "/ru/oborudovanie-dlya-zaboya-mrs",
-    },
-    product_hygiene: {
-      tr: "/kurban-kesim-hijyen-ekipmanlari",
-      en: "/en/sacrificial-slaughter-hygiene-equipment",
-      ru: "/ru/gigiyenicheskoe-oborudovanie",
-    },
-    product_deboning: {
-      tr: "/kurban-kesim-parcalama-ekipmanlari",
-      en: "/en/sacrificial-slaughter-deboning-equipment",
-      ru: "/ru/obvalka-i-upakovka",
-    },
-
-    // kurumsal
-    about: { tr: "/hakkimizda", en: "/en/about-us", ru: "/ru/o-nas" },
-    refs: { tr: "/referanslar", en: "/en/references", ru: "/ru/referensy" },
-    gallery: { tr: "/galeri", en: "/en/gallery", ru: "/ru/galereya" },
-    blog: { tr: "/blog", en: "/en/blog", ru: "/ru/blog" },
-    contact: { tr: "/iletisim", en: "/en/contact", ru: "/ru/kontakty" },
-
-    sitemap: { tr: "/sitemap.xml", en: "/sitemap.xml", ru: "/sitemap.xml" },
-  };
-
-  const u = (key) => URLS[key]?.[CURRENT_LANG] || "/";
-
+  if (document.querySelector("footer#footer")) return;
+  const year = new Date().getFullYear();
   const footerHTML = `
-  <footer id="footer" class="footer light-background">
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="${u("home")}" class="logo d-flex align-items-center">
-            <span class="sitename">Ceka Mezbaha Sistemleri</span>
-          </a>
-
-          <div class="footer-contact pt-3">
-            <p>Saray, 5. Cd. NO:19/D, 06378<br>Kahramankazan / Ankara</p>
-            <p>Mezbaha ve kesimhane ekipmanlarında hijyenik, dayanıklı çözümler</p>
-            <p class="mt-3"><strong>Telefon:</strong> <span><a class="text-dark" href="tel:+905382374389">+90 538 237 43 89</a></span></p>
-            <p><strong>E-posta:</strong> <span><a class="text-dark" href="mailto:info@cekamezbaha.com">info@cekamezbaha.com</a></span></p>
-          </div>
-
-          <div class="social-links d-flex mt-4">
-            <a href="https://www.instagram.com/cekamezbaha/" aria-label="Instagram - Ceka Mezbaha" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
-            <a href="https://www.facebook.com/cekamezbaha/" aria-label="Facebook - Ceka Mezbaha" title="Facebook" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i></a>
-            <a href="https://www.linkedin.com/company/ceka-mezbaha/" aria-label="LinkedIn - Ceka Mezbaha" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-          </div>
+  <footer id="footer" class="footer cf">
+    <div class="container">
+      <div class="cf-cta">
+        <div>
+          <p class="cf-cta-title">Projeniz için konuşalım</p>
+          <p class="cf-cta-sub">Kapasitenizi yazın, size uygun hattı ve teklifi hazırlayalım.</p>
         </div>
-
-        <div class="col-lg-1 col-md-2 footer-spacer" aria-hidden="true"></div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h2 class="footer-heading">Ürünler</h2>
-          <ul>
-            <li><a href="${u("product_cattle")}">Büyükbaş Kesim</a></li>
-            <li><a href="${u("product_small")}">Küçükbaş Kesim</a></li>
-            <li><a href="/dairesel-kesim-makinesi">Dairesel Kesim Makinesi</a></li>
-            <li><a href="/koyun-sabitleme-ve-kaldirma-makinasi">Koyun Sabitleme ve Kaldırma</a></li>
-            <li><a href="${u("product_hygiene")}">Hijyen Ekipmanları</a></li>
-            <li><a href="${u("product_deboning")}">Parçalama Ekipmanları</a></li>
-          </ul>
+        <div class="cf-cta-actions">
+          <button type="button" class="cf-pill cf-pill-accent" data-wa-open>WhatsApp ile Teklif Al <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          <a class="cf-pill cf-pill-ghost" href="tel:+905382374389"><i class="bi bi-telephone-fill" aria-hidden="true"></i><span dir="ltr">+90 538 237 43 89</span></a>
         </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h2 class="footer-heading">Kurumsal</h2>
-          <ul>
-            <li><a href="${u("about")}">Hakkımızda</a></li>
-            <li><a href="${u("refs")}">Referanslar</a></li>
-            <li><a href="${u("gallery")}">Galeri</a></li>
-            <li><a href="${u("blog")}">Blog</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h2 class="footer-heading">Destek</h2>
-          <ul>
-            <li><a href="${u("contact")}">İletişim</a></li>
-            <li><a href="${u("refs")}">Referanslar</a></li>
-            <li><a href="${u("sitemap")}">Site Haritası</a></li>
-          </ul>
-        </div>
-
       </div>
-    </div>
-
-    <div class="container copyright text-center mt-4">
-      <div class="credits">
-        Designed by <a href="https://artegama.com/">Artegama</a>
+      <div class="cf-grid">
+        <div class="cf-col">
+          <p class="cf-tag">Mezbaha ve kesimhane ekipmanlarında hijyenik, dayanıklı çözümler</p>
+          <p class="cf-line"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Saray, 5. Cd. No:19/D, 06378 Kahramankazan / Ankara</p>
+          <p class="cf-line"><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:info@cekamezbaha.com">info@cekamezbaha.com</a></p>
+          <div class="cf-social" role="group" aria-label="Sosyal medya">
+            <a class="cf-pill cf-icon" href="https://www.instagram.com/cekamezbaha/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a class="cf-pill cf-icon" href="https://www.facebook.com/cekamezbaha/" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="cf-pill cf-icon" href="https://www.linkedin.com/company/ceka-mezbaha/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <nav class="cf-col" aria-label="Ürünler">
+          <p class="cf-head">Ürünler</p>
+          <div class="cf-pills">
+            <a class="cf-pill" href="/buyukbas-kesim-ekipmanlari">Büyükbaş Kesim</a>
+            <a class="cf-pill" href="/kucukbas-kesim-ekipmanlari">Küçükbaş Kesim</a>
+            <a class="cf-pill" href="/dairesel-kesim-makinesi">Dairesel Kesim Makinesi</a>
+            <a class="cf-pill" href="/koyun-sabitleme-ve-kaldirma-makinasi">Koyun Sabitleme ve Kaldırma</a>
+            <a class="cf-pill" href="/kurban-kesim-hijyen-ekipmanlari">Hijyen Ekipmanları</a>
+            <a class="cf-pill" href="/kurban-kesim-parcalama-ekipmanlari">Parçalama Ekipmanları</a>
+          </div>
+        </nav>
+        <nav class="cf-col" aria-label="Kurumsal">
+          <p class="cf-head">Kurumsal</p>
+          <div class="cf-pills">
+            <a class="cf-pill" href="/hakkimizda">Hakkımızda</a>
+            <a class="cf-pill" href="/referanslar">Referanslar</a>
+            <a class="cf-pill" href="/galeri">Galeri</a>
+            <a class="cf-pill" href="/blog">Blog</a>
+            <a class="cf-pill" href="/iletisim">İletişim</a>
+          </div>
+        </nav>
       </div>
+      <div class="cf-bottom">
+        <bdi>&copy; ${year} Ceka Mezbaha Sistemleri</bdi>
+        <span><a href="/sitemap.xml">Site Haritası</a><span class="cf-dot" aria-hidden="true">·</span>Tasarım <a href="https://artegama.com/">Artegama</a></span>
+      </div>
+      <a class="cf-word" href="/" aria-label="Ceka Mezbaha Sistemleri" dir="ltr" tabindex="-1">CEKA</a>
     </div>
   </footer>`;
-
-  if (!document.querySelector("footer#footer")) {
-    document.body.insertAdjacentHTML("beforeend", footerHTML);
-  }
+  document.body.insertAdjacentHTML("beforeend", footerHTML);
 });
 
 // WhatsApp teklif formu
 (function () {
   var s = document.createElement("script");
-  s.src = new URL("./assets/js/whatsapp.js?v=2026112807", (document.currentScript && document.currentScript.src) || location.href).href;
+  s.src = new URL("./assets/js/whatsapp.js?v=2026112811", (document.currentScript && document.currentScript.src) || location.href).href;
   s.defer = true;
   document.head.appendChild(s);
 })();
@@ -132,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   var base = (document.currentScript && document.currentScript.src) || location.href;
   var s = document.createElement("script");
-  s.src = new URL("./assets/js/reveal.js?v=2026112807", base).href;
+  s.src = new URL("./assets/js/reveal.js?v=2026112811", base).href;
   s.defer = true;
   document.head.appendChild(s);
 })();
@@ -141,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   var base = (document.currentScript && document.currentScript.src) || location.href;
   var s = document.createElement("script");
-  s.src = new URL("./assets/js/scroll-ui.js?v=2026112807", base).href;
+  s.src = new URL("./assets/js/scroll-ui.js?v=2026112811", base).href;
   s.defer = true;
   document.head.appendChild(s);
 })();

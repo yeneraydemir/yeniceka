@@ -46,9 +46,9 @@
 <meta name="msapplication-TileImage" content="../assets/favicon/ms-icon-144x144.png">
 <meta name="msapplication-config" content="../assets/favicon/browserconfig.xml">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="../assets/css/bootstrap.site.min.css?v=2026112807">
-<link rel="stylesheet" href="../assets/css/fonts.css?v=2026112807">
-<link rel="stylesheet" href="../assets/css/main.css?v=2026112807">
+<link rel="stylesheet" href="../assets/css/bootstrap.site.min.css?v=2026112811">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=2026112811">
+<link rel="stylesheet" href="../assets/css/main.css?v=2026112811">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:site_name" content="Ceka Mezbaha">
 </head>
@@ -132,10 +132,10 @@
     </div>
   </div>
 
-<script src="../assets/js/bootstrap.min.js?v=2026112807" defer></script>
-<script src="../assets/js/main.js?v=2026112807" defer></script>
-<script src="./navbars.js?v=2026112807" defer></script>
-<script src="./footer.js?v=2026112807" defer></script>
+<script src="../assets/js/bootstrap.min.js?v=2026112811" defer></script>
+<script src="../assets/js/main.js?v=2026112811" defer></script>
+<script src="./navbars.js?v=2026112811" defer></script>
+<script src="./footer.js?v=2026112811" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -228,7 +228,7 @@
       col.dataset.category = item.category;
       col.innerHTML = `
         <div class="xc5m2">
-          <img src="${item.src}" loading="lazy" title="${item.title}" alt="${item.alt}">
+          <img src="${item.src.replace(/\/([^\/]+)\.(webp|png|jpe?g)$/i, '/thumb/$1.webp')}" data-full="${item.src}" loading="lazy" decoding="async" width="600" height="600" title="${item.title}" alt="${item.alt}">
           <div class="fv4n1"><i class="bi bi-arrows-fullscreen"></i></div>
           <div class="wp9k6">
             <div class="ju2r7">${item.caption}</div>
@@ -255,7 +255,7 @@
         card.addEventListener('click', () => {
           const img = card.querySelector('img');
           if (!img) return;
-          modalImg.src = img.src;
+          modalImg.src = img.dataset.full || img.src;
           modalImg.alt = img.alt || '';
           modalImg.title = img.title || '';
           modalTitle.textContent = img.title || img.alt || 'Galeri Görseli';

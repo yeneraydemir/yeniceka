@@ -41,9 +41,9 @@
 <meta name="msapplication-TileImage" content="../assets/favicon/ms-icon-144x144.png">
 <meta name="msapplication-config" content="../assets/favicon/browserconfig.xml">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="../assets/css/bootstrap.site.min.css?v=2026112807">
-<link rel="stylesheet" href="../assets/css/fonts.css?v=2026112807">
-<link rel="stylesheet" href="../assets/css/main.css?v=2026112807">
+<link rel="stylesheet" href="../assets/css/bootstrap.site.min.css?v=2026112811">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=2026112811">
+<link rel="stylesheet" href="../assets/css/main.css?v=2026112811">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:site_name" content="Ceka Mezbaha">
 <meta name="twitter:card" content="summary_large_image">
@@ -382,9 +382,6 @@
                 <button class="mxc8k4_filter-btn" onclick="filterProducts('drainage', event)">
                     <i class="bi bi-funnel"></i> Дренаж
                 </button>
-                <button class="mxc8k4_filter-btn" onclick="filterProducts('support', event)">
-                    <i class="bi bi-box-seam"></i> Поддержка
-                </button>
             </div>
 
             <h2 class="visually-hidden">Продукты</h2>
@@ -410,7 +407,7 @@
         </div>
     </div>
 
-    <script src="../assets/js/bootstrap.min.js?v=2026112807" defer></script>
+    <script src="../assets/js/bootstrap.min.js?v=2026112811" defer></script>
     <script>
         const products = [
             {
@@ -547,7 +544,7 @@
         }
 
         function filterProducts(category, evt) {
-            document.querySelectorВсе('.mxc8k4_filter-btn').forEach(btn => {
+            document.querySelectorAll('.mxc8k4_filter-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
             const targetButton = evt?.target?.closest('.mxc8k4_filter-btn');
@@ -569,9 +566,9 @@
 
         renderProducts();
     </script>
-<script src="../assets/js/main.js?v=2026112807" defer></script>
-<script src="./navbars.js?v=2026112807" defer></script>
-<script src="./footer.js?v=2026112807" defer></script>
+<script src="../assets/js/main.js?v=2026112811" defer></script>
+<script src="./navbars.js?v=2026112811" defer></script>
+<script src="./footer.js?v=2026112811" defer></script>
 
 </body>
 </html>

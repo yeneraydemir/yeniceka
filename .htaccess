@@ -1,105 +1,145 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType image/webp .webp
+    AddType application/manifest+json .webmanifest
+    AddCharset UTF-8 .html .css .js .xml .txt
+</IfModule>
 
 RewriteEngine On
 
-# Legacy localized URLs -> canonical ASCII slugs
-Redirect 301 /ar/من-نحن /ar/about-us
-Redirect 301 /ar/المعرض /ar/gallery
-Redirect 301 /ar/المدونة /ar/blog
-Redirect 301 /ar/اتصل-بنا /ar/contact
-Redirect 301 /ar/المراجع /ar/references
-Redirect 301 /ar/منتجات-الذبح /ar/slaughter-products
-Redirect 301 /ar/معدات-ذبح-الأبقار /ar/cattle-slaughter-equipment
-Redirect 301 /ar/معدات-ذبح-الأغنام /ar/small-ruminant-slaughter-equipment
-Redirect 301 /ar/معدات-النظافة /ar/hygiene-equipment
-Redirect 301 /ar/معدات-التقطيع-والتغليف /ar/deboning-packaging
-Redirect 301 /ar/ما-هي-أنظمة-المسالخ /ar/slaughterhouse-systems
-Redirect 301 /ar/مخطط-تدفق-خط-الذبح /ar/slaughter-line-flow-plan
-Redirect 301 /ar/حواجز-النظافة-في-موسم-الأضاحي /ar/eid-slaughter-hygiene-barriers
-
-Redirect 301 /ben/আমাদের-সম্পর্কে /ben/about-us
-Redirect 301 /ben/গ্যালারি /ben/gallery
-Redirect 301 /ben/ব্লগ /ben/blog
-Redirect 301 /ben/যোগাযোগ /ben/contact
-Redirect 301 /ben/রেফারেন্স /ben/references
-Redirect 301 /ben/কোরবানি-পণ্য /ben/slaughter-products
-Redirect 301 /ben/গরু-জবাই-সরঞ্জাম /ben/cattle-slaughter-equipment
-Redirect 301 /ben/ছোট-পশু-জবাই-সরঞ্জাম /ben/small-ruminant-slaughter-equipment
-Redirect 301 /ben/স্বাস্থ্যবিধি-সরঞ্জাম /ben/hygiene-equipment
-Redirect 301 /ben/কাটিং-ও-প্যাকেজিং /ben/deboning-packaging
-Redirect 301 /ben/স্লটারহাউস-সিস্টেম-কী /ben/slaughterhouse-systems
-Redirect 301 /ben/জবাই-লাইন-ফ্লো-প্ল্যান /ben/slaughter-line-flow-plan
-Redirect 301 /ben/কোরবানির-হাইজিন-ব্যারিয়ার /ben/eid-slaughter-hygiene-barriers
-
-# Canonical host/protocol for production only
+# ---------------------------------------------------------------
+# 1) Canonical host + protocol: https://cekamezbaha.com (no www)
+# ---------------------------------------------------------------
 RewriteCond %{HTTP_HOST} ^www\.cekamezbaha\.com$ [NC,OR]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP_HOST} ^(?:www\.)?cekamezbaha\.com$ [NC]
 RewriteRule ^ https://cekamezbaha.com%{REQUEST_URI} [R=301,L,NE]
 
-# Remove duplicate slashes in requested paths
-RewriteCond %{THE_REQUEST} \s/+(.+)//+ [NC]
-RewriteRule ^ /%1 [R=301,L,NE]
+# ---------------------------------------------------------------
+# 2) Block hidden files and non-public project files
+# ---------------------------------------------------------------
+RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+RewriteRule ^(README\.md|.*\.(?:py|sh|log|bak|orig|psd|fig))$ - [R=404,L]
+# The error page itself must not be reachable as a normal 200 page
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^404(?:\.html)?$ - [R=404,L]
 
-# Canonicalize root and language index variants
-RewriteRule ^index(?:\.html)?$ / [R=301,L,NE]
-RewriteCond %{DOCUMENT_ROOT}/$1 -d
-RewriteRule ^(.+)/index(?:\.html)?$ /$1/ [R=301,L,NE]
+# ---------------------------------------------------------------
+# 3) Legacy localized (Arabic / Bengali) URLs -> ASCII slugs
+# ---------------------------------------------------------------
+RewriteRule ^ar/من-نحن(?:\.html)?/?$ /ar/about-us [R=301,L]
+RewriteRule ^ar/المعرض(?:\.html)?/?$ /ar/gallery [R=301,L]
+RewriteRule ^ar/المدونة(?:\.html)?/?$ /ar/blog [R=301,L]
+RewriteRule ^ar/اتصل-بنا(?:\.html)?/?$ /ar/contact [R=301,L]
+RewriteRule ^ar/المراجع(?:\.html)?/?$ /ar/references [R=301,L]
+RewriteRule ^ar/منتجات-الذبح(?:\.html)?/?$ /ar/slaughter-products [R=301,L]
+RewriteRule ^ar/معدات-ذبح-الأبقار(?:\.html)?/?$ /ar/cattle-slaughter-equipment [R=301,L]
+RewriteRule ^ar/معدات-ذبح-الأغنام(?:\.html)?/?$ /ar/small-ruminant-slaughter-equipment [R=301,L]
+RewriteRule ^ar/معدات-النظافة(?:\.html)?/?$ /ar/hygiene-equipment [R=301,L]
+RewriteRule ^ar/معدات-التقطيع-والتغليف(?:\.html)?/?$ /ar/deboning-packaging [R=301,L]
+RewriteRule ^ar/ما-هي-أنظمة-المسالخ(?:\.html)?/?$ /ar/slaughterhouse-systems [R=301,L]
+RewriteRule ^ar/مخطط-تدفق-خط-الذبح(?:\.html)?/?$ /ar/slaughter-line-flow-plan [R=301,L]
+RewriteRule ^ar/حواجز-النظافة-في-موسم-الأضاحي(?:\.html)?/?$ /ar/eid-slaughter-hygiene-barriers [R=301,L]
+
+RewriteRule ^ben/আমাদের-সম্পর্কে(?:\.html)?/?$ /ben/about-us [R=301,L]
+RewriteRule ^ben/গ্যালারি(?:\.html)?/?$ /ben/gallery [R=301,L]
+RewriteRule ^ben/ব্লগ(?:\.html)?/?$ /ben/blog [R=301,L]
+RewriteRule ^ben/যোগাযোগ(?:\.html)?/?$ /ben/contact [R=301,L]
+RewriteRule ^ben/রেফারেন্স(?:\.html)?/?$ /ben/references [R=301,L]
+RewriteRule ^ben/কোরবানি-পণ্য(?:\.html)?/?$ /ben/slaughter-products [R=301,L]
+RewriteRule ^ben/গরু-জবাই-সরঞ্জাম(?:\.html)?/?$ /ben/cattle-slaughter-equipment [R=301,L]
+RewriteRule ^ben/ছোট-পশু-জবাই-সরঞ্জাম(?:\.html)?/?$ /ben/small-ruminant-slaughter-equipment [R=301,L]
+RewriteRule ^ben/স্বাস্থ্যবিধি-সরঞ্জাম(?:\.html)?/?$ /ben/hygiene-equipment [R=301,L]
+RewriteRule ^ben/কাটিং-ও-প্যাকেজিং(?:\.html)?/?$ /ben/deboning-packaging [R=301,L]
+RewriteRule ^ben/স্লটারহাউস-সিস্টেম-কী(?:\.html)?/?$ /ben/slaughterhouse-systems [R=301,L]
+RewriteRule ^ben/জবাই-লাইন-ফ্লো-প্ল্যান(?:\.html)?/?$ /ben/slaughter-line-flow-plan [R=301,L]
+RewriteRule ^ben/কোরবানির-হাইজিন-ব্যারিয়ার(?:\.html)?/?$ /ben/eid-slaughter-hygiene-barriers [R=301,L]
+
+# Language folders without trailing slash: /en -> /en/
+RewriteRule ^(en|ru|ar|ben)$ /$1/ [R=301,L]
+
+# ---------------------------------------------------------------
+# 4) URL normalisation (one URL per page)
+# ---------------------------------------------------------------
+# Collapse duplicate slashes
+RewriteCond %{THE_REQUEST} \s([^?\s]*?)//+([^?\s]*) [NC]
+RewriteRule ^ %1/%2 [R=301,L,NE]
+
+# /index, /index.html, /en/index.html -> folder root
+RewriteRule ^index(?:\.html?)?$ / [R=301,L]
+RewriteRule ^(en|ru|ar|ben)/index(?:\.html?)?$ /$1/ [R=301,L]
+
+# Strip .html (and malformed .html/) -> extensionless URL
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html/*(?:[\s?]) [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
 
 # Remove trailing slash on non-directory URLs
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} .+/$
-RewriteRule ^(.+)/$ /$1 [R=301,L,NE]
+RewriteRule ^(.+)/$ /$1 [R=301,L]
 
-# Redirect malformed .html/ URLs to clean extensionless URLs
-RewriteCond %{THE_REQUEST} \s/+(.+?)\.html/+[\s?] [NC]
-RewriteRule ^ /%1 [R=301,L,NE]
-
-# Redirect .html requests to clean extensionless URLs
-RewriteCond %{THE_REQUEST} \s/+(.+?)\.html(?:[\s?]|$) [NC]
-RewriteCond %{DOCUMENT_ROOT}/%1.html -f
-RewriteRule ^ /%1 [R=301,L,NE]
-
-# Serve existing files and directories directly
+# ---------------------------------------------------------------
+# 5) Serve files
+# ---------------------------------------------------------------
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Serve extensionless page requests from matching .html files
-RewriteCond %{REQUEST_FILENAME}\.html -f
+# Extensionless page -> matching .html file
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+)$ $1.html [L]
+
+# ---------------------------------------------------------------
+# 6) Headers: caching, indexing and security
+# ---------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Versioned static assets (?v=...) can be cached for a year
+    <FilesMatch "\.(css|js|webp|avif|png|jpe?g|gif|svg|ico|woff2?|pdf|mp4)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(html?)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(xml|txt)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+
+    # Sitemap, robots and the error page are not search results
+    <FilesMatch "^(sitemap\.xml|robots\.txt|404\.html)$">
+        Header set X-Robots-Tag "noindex, follow"
+    </FilesMatch>
+    # Fonts / scripts / styles should never show up in search
+    <FilesMatch "\.(css|js|woff2?|json)$">
+        Header set X-Robots-Tag "noindex"
+    </FilesMatch>
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+    Header unset X-Powered-By
+</IfModule>
 
 <IfModule mod_expires.c>
     ExpiresActive On
-
-    # HTML should refresh quickly after content updates
     ExpiresByType text/html "access plus 1 hour"
-
-    # Long cache for versioned/static assets
-    ExpiresByType text/css "access plus 1 month"
-    ExpiresByType application/javascript "access plus 1 month"
-    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/xml "access plus 1 hour"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
     ExpiresByType image/webp "access plus 1 year"
     ExpiresByType image/jpeg "access plus 1 year"
     ExpiresByType image/png "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
     ExpiresByType image/x-icon "access plus 1 year"
     ExpiresByType font/woff2 "access plus 1 year"
-    ExpiresByType font/woff "access plus 1 year"
-</IfModule>
-
-<IfModule mod_headers.c>
-    <FilesMatch "\.(css|js|webp|png|jpe?g|svg|ico|woff2?|pdf)$">
-        Header set Cache-Control "public, max-age=31536000, immutable"
-    </FilesMatch>
-    <FilesMatch "\.(html?)$">
-        Header set Cache-Control "public, max-age=3600, must-revalidate"
-    </FilesMatch>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/json application/xml application/manifest+json image/svg+xml image/x-icon
 </IfModule>

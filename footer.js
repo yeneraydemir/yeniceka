@@ -119,3 +119,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.insertAdjacentHTML("beforeend", footerHTML);
   }
 });
+
+// WhatsApp teklif formu
+(function () {
+  var s = document.createElement("script");
+  s.src = "/assets/js/whatsapp.js?v=2026112802";
+  s.defer = true;
+  document.head.appendChild(s);
+})();

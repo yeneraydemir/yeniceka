@@ -40,6 +40,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Tek bir "pageKey" üzerinden tüm dillerin URL'lerini yönetiyoruz
   const PAGE_MAP = {
+    article_setup: {
+      tr: "/mezbaha-nasil-kurulur",
+      en: "/en/how-to-set-up-a-slaughterhouse",
+      ru: "/ru/kak-otkryt-boynyu",
+      ar: "/ar/how-to-build-a-slaughterhouse",
+      ben: "/ben/how-to-set-up-a-slaughterhouse"
+    },
+    article_eid_checklist: {
+      tr: "/kurban-kesim-alani-nasil-hazirlanir",
+      en: "/en/eid-al-adha-slaughter-area-checklist",
+      ru: "/ru/podgotovka-ploshchadki-dlya-kurban-bayrama",
+      ar: "/ar/eid-al-adha-slaughter-area-checklist",
+      ben: "/ben/eid-al-adha-slaughter-area-checklist"
+    },
+    article_halal: {
+      tr: "/helal-kesim-nedir",
+      en: "/en/what-is-halal-slaughter",
+      ru: "/ru/chto-takoe-khalyalnyy-uboy",
+      ar: "/ar/what-is-halal-slaughter",
+      ben: "/ben/what-is-halal-slaughter"
+    },
     home: {
       tr: "/",
       en: "/en/",
@@ -144,7 +165,9 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     facility_small: {
       tr: "/kucuk-olcekli-mezbaha-tesisi",
-      en: "/en/small-scale-slaughterhouse-facility"
+      en: "/en/small-scale-slaughterhouse-facility",
+      ar: "/ar/small-scale-slaughterhouse-facility",
+      ben: "/ben/small-scale-slaughterhouse-facility"
     },
     product_coldroom: {
       tr: "/soguk-oda-mezbaha",
@@ -185,12 +208,29 @@ document.addEventListener("DOMContentLoaded", () => {
     facility_industrial: {
       tr: "/endustriyel-mezbaha-tesisi-kurulumu",
       en: "/en/industrial-slaughterhouse-facility",
-      ru: "/ru/promyshlennaya-boynya"
+      ru: "/ru/promyshlennaya-boynya",
+      ar: "/ar/industrial-slaughterhouse-facility",
+      ben: "/ben/industrial-slaughterhouse-facility"
     }
   };
 
   // slug (dosya adı) -> PAGE_MAP key'i
   const SLUG_TO_KEY = {
+    "mezbaha-nasil-kurulur": "article_setup",
+    "how-to-set-up-a-slaughterhouse": "article_setup",
+    "kak-otkryt-boynyu": "article_setup",
+    "how-to-build-a-slaughterhouse": "article_setup",
+    "how-to-set-up-a-slaughterhouse": "article_setup",
+    "kurban-kesim-alani-nasil-hazirlanir": "article_eid_checklist",
+    "eid-al-adha-slaughter-area-checklist": "article_eid_checklist",
+    "podgotovka-ploshchadki-dlya-kurban-bayrama": "article_eid_checklist",
+    "eid-al-adha-slaughter-area-checklist": "article_eid_checklist",
+    "eid-al-adha-slaughter-area-checklist": "article_eid_checklist",
+    "helal-kesim-nedir": "article_halal",
+    "what-is-halal-slaughter": "article_halal",
+    "chto-takoe-khalyalnyy-uboy": "article_halal",
+    "what-is-halal-slaughter": "article_halal",
+    "what-is-halal-slaughter": "article_halal",
     "kucukbas-kaldirma-makinesi": "product_small_lift",
     "small-ruminant-lifting-machine": "product_small_lift",
     "mashina-dlya-podema-mrs": "product_small_lift",

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayfa Bulunamadı (404) | Ceka Mezbaha</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Aradığınız sayfa bulunamadı. Ceka Mezbaha ürünlerine, blog yazılarına veya iletişim sayfasına buradan ulaşabilirsiniz.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/assets/css/bootstrap.site.min.css?v=2026112802">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=2026112802">
+<link rel="stylesheet" href="/assets/css/main.css?v=2026112802">
+<style>
+  .nf-wrap { min-height: 70vh; display: flex; align-items: center; padding: 140px 0 80px; }
+  .nf-code { font-family: var(--heading-font); font-weight: 900; font-size: clamp(5rem, 18vw, 10rem); line-height: 1; color: var(--accent-color); letter-spacing: -4px; margin: 0; }
+  .nf-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; margin: 12px 0; color: var(--heading-color); }
+  .nf-text { color: var(--text-muted); font-size: 1.05rem; max-width: 560px; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px; }
+  .nf-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .nf-btn-primary { background: var(--accent-color); color: #fff; }
+  .nf-btn-primary:hover { background: #8f0e19; color: #fff; }
+  .nf-btn-ghost { border: 1px solid var(--border-color); color: var(--heading-color); background: #fff; }
+  .nf-btn-ghost:hover { border-color: var(--accent-color); color: var(--accent-color); }
+  .nf-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .nf-links a { display: block; padding: 14px 18px; border-radius: 999px; background: var(--surface-color); border: 1px solid var(--border-color); color: var(--default-color); text-decoration: none; font-weight: 600; }
+  .nf-links a:hover { border-color: var(--accent-color); color: var(--accent-color); }
+  .nf-langs { margin-top: 28px; font-size: .9rem; color: var(--text-muted); }
+  .nf-langs a { color: var(--default-color); margin-inline-end: 14px; }
+</style>
+</head>
+<body class="theme-light-1">
+<main class="nf-wrap">
+  <div class="container-lg">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1 class="nf-title" id="nf-title">Aradığınız sayfa bulunamadı</h1>
+    <p class="nf-text" id="nf-text">Sayfa taşınmış, adı değişmiş ya da hiç var olmamış olabilir. Aşağıdaki bağlantılarla devam edebilir veya bize WhatsApp'tan yazabilirsiniz.</p>
+    <div class="nf-actions">
+      <a class="nf-btn nf-btn-primary" id="nf-home" href="/">Anasayfaya Dön</a>
+      <a class="nf-btn nf-btn-ghost" id="nf-contact" href="/iletisim">İletişim</a>
+    </div>
+    <ul class="nf-links" id="nf-links">
+      <li><a href="/kurban-kesim-urunleri">Tüm Ürünler</a></li>
+      <li><a href="/buyukbas-kesim-ekipmanlari">Büyükbaş Kesim Ekipmanları</a></li>
+      <li><a href="/kucukbas-kesim-ekipmanlari">Küçükbaş Kesim Ekipmanları</a></li>
+      <li><a href="/dairesel-kesim-makinesi">Dairesel Kesim Makinesi</a></li>
+      <li><a href="/kurban-kesim-hijyen-ekipmanlari">Hijyen Ekipmanları</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <p class="nf-langs">
+      <a href="/" hreflang="tr">Türkçe</a><a href="/en/" hreflang="en">English</a><a href="/ru/" hreflang="ru">Русский</a><a href="/ar/" hreflang="ar">العربية</a><a href="/ben/" hreflang="bn">বাংলা</a>
+    </p>
+  </div>
+</main>
+<script>
+(function () {
+  var seg = location.pathname.split("/").filter(Boolean)[0];
+  var D = {
+    en: { lang: "en", t: "Page not found", d: "The page may have moved, been renamed or never existed. Continue with the links below or message us on WhatsApp.",
+      home: ["Back to Home", "/en/"], contact: ["Contact", "/en/contact"], title: "Page Not Found (404) | Ceka Mezbaha",
+      links: [["All Products", "/en/sacrificial-slaughter-products"], ["Cattle Slaughter Equipment", "/en/cattle-slaughter-equipment"], ["Small Ruminant Equipment", "/en/small-ruminant-slaughter-equipment"], ["Brisket Opening Saw", "/en/brisket-opening-saw"], ["Hygiene Equipment", "/en/sacrificial-slaughter-hygiene-equipment"], ["Blog", "/en/blog"]] },
+    ru: { lang: "ru", t: "Страница не найдена", d: "Страница могла быть перемещена, переименована или никогда не существовала. Воспользуйтесь ссылками ниже или напишите нам в WhatsApp.",
+      home: ["На главную", "/ru/"], contact: ["Контакты", "/ru/kontakty"], title: "Страница не найдена (404) | Ceka Mezbaha",
+      links: [["Все продукты", "/ru/produkty-dlya-zaboya"], ["Оборудование для убоя КРС", "/ru/oborudovanie-dlya-zaboya-krs"], ["Оборудование для убоя МРС", "/ru/oborudovanie-dlya-zaboya-mrs"], ["Пила для вскрытия грудины", "/ru/pila-dlya-vskrytiya-grudiny"], ["Гигиеническое оборудование", "/ru/gigiyenicheskoe-oborudovanie"], ["Блог", "/ru/blog"]] },
+    ar: { lang: "ar", dir: "rtl", t: "الصفحة غير موجودة", d: "ربما نُقلت الصفحة أو تغيّر اسمها أو لم تكن موجودة أصلًا. تابع عبر الروابط أدناه أو راسلنا عبر واتساب.",
+      home: ["العودة إلى الرئيسية", "/ar/"], contact: ["اتصل بنا", "/ar/contact"], title: "الصفحة غير موجودة (404) | Ceka Mezbaha",
+      links: [["جميع المنتجات", "/ar/slaughter-products"], ["معدات ذبح الأبقار", "/ar/cattle-slaughter-equipment"], ["معدات ذبح الأغنام", "/ar/small-ruminant-slaughter-equipment"], ["صندوق الذبح الدوار", "/ar/circular-slaughter-machine"], ["معدات النظافة", "/ar/hygiene-equipment"], ["المدونة", "/ar/blog"]] },
+    ben: { lang: "bn", t: "পাতাটি পাওয়া যায়নি", d: "পাতাটি সরানো হয়েছে, নাম বদলেছে বা কখনো ছিল না। নিচের লিংকগুলো ব্যবহার করুন অথবা হোয়াটসঅ্যাপে আমাদের লিখুন।",
+      home: ["হোমে ফিরে যান", "/ben/"], contact: ["যোগাযোগ", "/ben/contact"], title: "পাতা পাওয়া যায়নি (404) | Ceka Mezbaha",
+      links: [["সব পণ্য", "/ben/slaughter-products"], ["গরু জবাই সরঞ্জাম", "/ben/cattle-slaughter-equipment"], ["ছাগল-ভেড়া জবাই সরঞ্জাম", "/ben/small-ruminant-slaughter-equipment"], ["বৃত্তাকার কাটিং মেশিন", "/ben/circular-slaughter-machine"], ["স্বাস্থ্যবিধি সরঞ্জাম", "/ben/hygiene-equipment"], ["ব্লগ", "/ben/blog"]] }
+  }[seg];
+  if (!D) return;
+  var h = document.documentElement;
+  h.lang = D.lang; if (D.dir) h.dir = D.dir;
+  document.title = D.title;
+  document.getElementById("nf-title").textContent = D.t;
+  document.getElementById("nf-text").textContent = D.d;
+  var home = document.getElementById("nf-home"), contact = document.getElementById("nf-contact");
+  home.textContent = D.home[0]; home.href = D.home[1];
+  contact.textContent = D.contact[0]; contact.href = D.contact[1];
+  document.getElementById("nf-links").innerHTML = D.links.map(function (l) {
+    return '<li><a href="' + l[1] + '">' + l[0] + "</a></li>";
+  }).join("");
+})();
+</script>
+<script src="/assets/js/bootstrap.min.js?v=2026112802" defer></script>
+<script src="/navbarss.js?v=2026112802" defer></script>
+<script src="/footer.js?v=2026112802" defer></script>
+</body>
+</html>

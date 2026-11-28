@@ -3115,7 +3115,7 @@ textarea.form-control {
 .wa-fab { position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 1060; display: inline-flex; align-items: center; gap: 0;
   height: 50px; min-width: 50px; padding: 0 12px; border: 0; border-radius: 999px; background: #15803d; color: #fff;
   font: 700 0.88rem/1 var(--default-font); box-shadow: 0 6px 18px rgba(17, 94, 50, .3); cursor: pointer;
-  transition: gap .3s ease, padding .3s ease, background .2s, transform .2s, box-shadow .2s; }
+  transition: gap .3s ease, padding .3s ease, background .2s, transform .2s, box-shadow .2s, bottom .3s ease; }
 .wa-fab svg { width: 26px; height: 26px; flex: 0 0 auto; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
 .wa-fab-label { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
   transition: max-width .35s ease, opacity .25s ease; }
@@ -3167,3 +3167,26 @@ html.wa-open { overflow: hidden; }
 .rv[data-rv="zoom-out"] { transform: scale(1.06); }
 .rv.rv-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+/* ===== Header: desktop hides on scroll down, returns on scroll up (assets/js/scroll-ui.js) ===== */
+@media (min-width: 1200px) {
+    .header { transition: transform .35s ease, background-color .4s, padding .4s; will-change: transform; }
+    .header.header-hidden { transform: translate3d(0, calc(-100% - 24px), 0); }
+}
+
+/* ===== Back-to-top button, sits under the WhatsApp button ===== */
+.to-top { position: fixed; inset-inline-end: 24px; bottom: 20px; z-index: 1059; width: 42px; height: 42px; border: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; background: #111827; color: #fff; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,.22); opacity: 0; visibility: hidden; transform: translateY(12px) scale(.9);
+  transition: opacity .25s ease, transform .3s ease, visibility 0s linear .3s, background .2s; }
+.to-top:hover { background: var(--accent-color); }
+.to-top:hover svg { transform: translateY(-2px); }
+.to-top svg { transition: transform .2s ease; }
+.to-top:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+html.has-totop .to-top { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .3s ease, visibility 0s, background .2s; }
+html.has-totop .wa-fab { bottom: 72px; }
+@media (max-width: 767px) {
+    .to-top { inset-inline-end: 18px; bottom: 14px; width: 40px; height: 40px; }
+    html.has-totop .wa-fab { bottom: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .header, .to-top, .wa-fab { transition: none !important; } }

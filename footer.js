@@ -48,11 +48,11 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </nav>
       </div>
+      <a class="cf-word" href="/" aria-label="Ceka Mezbaha Sistemleri" dir="ltr" tabindex="-1">CEKA</a>
       <div class="cf-bottom">
         <bdi>&copy; ${year} Ceka Mezbaha Sistemleri</bdi>
         <span><a href="/sitemap.xml">Site Haritası</a><span class="cf-dot" aria-hidden="true">·</span>Tasarım <a href="https://artegama.com/">Artegama</a></span>
       </div>
-      <a class="cf-word" href="/" aria-label="Ceka Mezbaha Sistemleri" dir="ltr" tabindex="-1">CEKA</a>
     </div>
   </footer>`;
   document.body.insertAdjacentHTML("beforeend", footerHTML);
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // WhatsApp teklif formu
 (function () {
   var s = document.createElement("script");
-  s.src = new URL("./assets/js/whatsapp.js?v=2026112811", (document.currentScript && document.currentScript.src) || location.href).href;
+  s.src = new URL("./assets/js/whatsapp.js?v=2026112812", (document.currentScript && document.currentScript.src) || location.href).href;
   s.defer = true;
   document.head.appendChild(s);
 })();
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   var base = (document.currentScript && document.currentScript.src) || location.href;
   var s = document.createElement("script");
-  s.src = new URL("./assets/js/reveal.js?v=2026112811", base).href;
+  s.src = new URL("./assets/js/reveal.js?v=2026112812", base).href;
   s.defer = true;
   document.head.appendChild(s);
 })();
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   var base = (document.currentScript && document.currentScript.src) || location.href;
   var s = document.createElement("script");
-  s.src = new URL("./assets/js/scroll-ui.js?v=2026112811", base).href;
+  s.src = new URL("./assets/js/scroll-ui.js?v=2026112812", base).href;
   s.defer = true;
   document.head.appendChild(s);
 })();

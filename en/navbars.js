@@ -1,6 +1,13 @@
 // navbars.js (TR + EN + RU + AR + BEN uyumlu, .html'li / .html'siz uyumlu)
 
+const __CEKA_NAV_SRC = (document.currentScript && document.currentScript.src) || "";
 document.addEventListener("DOMContentLoaded", () => {
+  // Sitenin kök klasörü: canlıda "/", yerelde proje hangi klasörden açılırsa oradan hesaplanır
+  const SITE_ROOT = (() => {
+    try { return new URL("../", __CEKA_NAV_SRC || location.href).pathname; } catch (e) { return "/"; }
+  })();
+  const SITE_PATH = location.pathname.indexOf(SITE_ROOT) === 0 ? "/" + location.pathname.slice(SITE_ROOT.length) : location.pathname;
+  const ASSET = SITE_ROOT + "assets/";
   /* ----------------- 0) DİL ve SAYFA HARİTASI ----------------- */
   const LANGS = {
     tr: { code: "tr", base: "/" },
@@ -14,16 +21,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // URL'den dili otomatik algıla: /en/... , /ru/... yoksa tr
   const detectLang = () => {
-    const parts = location.pathname.split("/").filter(Boolean);
+    const parts = SITE_PATH.split("/").filter(Boolean);
     const first = parts[0];
     if (first && LANG_CODES.includes(first)) return first;
     return "tr";
   };
 
   const CURRENT_LANG = detectLang();
-  const IS_LOCAL_HTML_MODE = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const IS_FILE_MODE = location.protocol === "file:";
+  const IS_LOCAL_HTML_MODE = IS_FILE_MODE || ["localhost", "127.0.0.1"].includes(location.hostname);
 
-  const withLocalHtml = (path) => {
+  const withLocalHtmlRaw = (path) => {
     if (!IS_LOCAL_HTML_MODE || !path) return path;
     if (/^(mailto:|tel:|javascript:|#)/i.test(path)) return path;
 
@@ -36,6 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (/\.[a-z0-9]+$/i.test(pathname)) return `${pathname}${suffix}`;
 
     return `${pathname}.html${suffix}`;
+  };
+  const withLocalHtml = (path) => {
+    const r = withLocalHtmlRaw(path);
+    if (!IS_LOCAL_HTML_MODE || !r || !r.startsWith("/") || r.startsWith("//")) return r;
+    if (SITE_ROOT !== "/" && r.startsWith(SITE_ROOT)) return r;
+    return SITE_ROOT + r.slice(1);
   };
 
   // Tek bir "pageKey" üzerinden tüm dillerin URL'lerini yönetiyoruz
@@ -358,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const CURRENT_SLUG = toSlug(location.pathname);
+  const CURRENT_SLUG = toSlug(SITE_PATH);
   const isHome = CURRENT_SLUG === "index";
 
   const urlFor = (pageKey, lang = CURRENT_LANG) => {
@@ -429,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <!-- LOGO -->
     <a href="${urlFor("home")}" class="logo d-flex align-items-center me-auto me-xl-0">
-      <img class="img-fluid" src="/assets/img/logo/ceka-bull.png" width="150" height="150" alt="Ceka Mezbaha Sistemleri logosu" title="Ceka Mezbaha Sistemleri logosu">
+      <img class="img-fluid" src="${ASSET}img/logo/ceka-bull.png" width="150" height="150" alt="Ceka Mezbaha Sistemleri logosu" title="Ceka Mezbaha Sistemleri logosu">
       <h5 class="logo-text">CEKA</h5>
     </a>
 
@@ -462,19 +476,19 @@ document.addEventListener("DOMContentLoaded", () => {
     <!-- DİL BUTONLARI -->
     <div class="header-lang d-xl-flex align-items-center btn-getstarted">
       <button class="lang-btn" data-lang="tr" aria-label="Türkçe">
-        <img src="/assets/img/logo/turk-bayragi.png" alt="Türkçe dil seçeneği" title="Türkçe dil seçeneği">
+        <img src="${ASSET}img/logo/turk-bayragi.png" alt="Türkçe dil seçeneği" title="Türkçe dil seçeneği">
       </button>
       <button class="lang-btn" data-lang="en" aria-label="English">
-        <img src="/assets/img/logo/ingiliz-bayragi.png" alt="English language option" title="English language option">
+        <img src="${ASSET}img/logo/ingiliz-bayragi.png" alt="English language option" title="English language option">
       </button>
       <button class="lang-btn" data-lang="ru" aria-label="Русский">
-        <img src="/assets/img/logo/rus-bayragi.png" alt="Русский язык" title="Русский язык">
+        <img src="${ASSET}img/logo/rus-bayragi.png" alt="Русский язык" title="Русский язык">
       </button>
       <button class="lang-btn" data-lang="ar" aria-label="العربية">
-        <img src="/assets/img/logo/arabia.webp" alt="خيار اللغة العربية" title="خيار اللغة العربية">
+        <img src="${ASSET}img/logo/arabia.webp" alt="خيار اللغة العربية" title="خيار اللغة العربية">
       </button>
       <button class="lang-btn" data-lang="ben" aria-label="বাংলা">
-        <img src="/assets/img/logo/banglades-bayragi.webp" alt="বাংলা ভাষা নির্বাচন" title="বাংলা ভাষা নির্বাচন">
+        <img src="${ASSET}img/logo/banglades-bayragi.webp" alt="বাংলা ভাষা নির্বাচন" title="বাংলা ভাষা নির্বাচন">
       </button>
     </div>
 
@@ -674,22 +688,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!IS_LOCAL_HTML_MODE) return;
 
     document.querySelectorAll("a[href]").forEach((a) => {
+      if (a.dataset.localFixed) return;
       const href = a.getAttribute("href") || "";
-      if (!href || href.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+      if (!href || href.startsWith("#") || /^(mailto:|tel:|javascript:|https?:|\/\/)/i.test(href)) return;
+      if (SITE_ROOT !== "/" && href.startsWith(SITE_ROOT)) return;
 
-      let url;
-      try {
-        url = new URL(href, location.origin);
-      } catch {
-        return;
+      let out = href;
+      if (href.startsWith("/")) {
+        out = href.startsWith("/assets/") ? SITE_ROOT + href.slice(1) : withLocalHtml(href);
+      } else {
+        const m = href.match(/^([^?#]*)([?#].*)?$/);
+        const p = (m && m[1]) || "";
+        const suf = (m && m[2]) || "";
+        if (!p || /\.[a-z0-9]+$/i.test(p)) return;
+        out = p.endsWith("/") ? `${p}index.html${suf}` : `${p}.html${suf}`;
       }
-
-      if (url.origin !== location.origin) return;
-      if (url.pathname.startsWith("/assets/")) return;
-      if (/\.[a-z0-9]+$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname)) return;
-
-      const normalized = withLocalHtml(url.pathname + url.search + url.hash);
-      if (normalized && normalized !== href) a.setAttribute("href", normalized);
+      if (out && out !== href) a.setAttribute("href", out);
+      a.dataset.localFixed = "1";
     });
   }
 
@@ -716,6 +731,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ----------------- 10) INIT ----------------- */
   normalizeInternalLinksForLocal();
+  window.addEventListener("load", normalizeInternalLinksForLocal);
   setActiveByPath();
   setActiveByScroll();
   setupLanguageSwitcher();

@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // WhatsApp teklif formu
 (function () {
   var s = document.createElement("script");
-  s.src = new URL("../assets/js/whatsapp.js?v=2026112803", (document.currentScript && document.currentScript.src) || location.href).href;
+  s.src = new URL("../assets/js/whatsapp.js?v=2026112804", (document.currentScript && document.currentScript.src) || location.href).href;
   s.defer = true;
   document.head.appendChild(s);
 })();

@@ -27,10 +27,11 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="col-lg-1 col-md-2 footer-spacer" aria-hidden="true"></div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>পণ্য</h4>
+          <h2 class="footer-heading">পণ্য</h2>
           <ul>
             <li><a href="/ben/cattle-slaughter-equipment">গরু জবাই</a></li>
             <li><a href="/ben/small-ruminant-slaughter-equipment">ছোট পশু জবাই</a></li>
+            <li><a href="/ben/sheep-restraining-and-lifting-machine">ভেড়া স্থিরকরণ ও উত্তোলন</a></li>
             <li><a href="/ben/slaughter-products">জবাই পণ্য</a></li>
             <li><a href="/ben/hygiene-equipment">স্বাস্থ্যবিধি সরঞ্জাম</a></li>
             <li><a href="/ben/deboning-packaging">কাটিং সরঞ্জাম</a></li>
@@ -38,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>কোম্পানি</h4>
+          <h2 class="footer-heading">কোম্পানি</h2>
           <ul>
             <li><a href="/ben/about-us">আমাদের সম্পর্কে</a></li>
             <li><a href="/ben/references">রেফারেন্স</a></li>
@@ -48,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>সহায়তা</h4>
+          <h2 class="footer-heading">সহায়তা</h2>
           <ul>
             <li><a href="/ben/contact">যোগাযোগ</a></li>
             <li><a href="/ben/references">রেফারেন্স</a></li>

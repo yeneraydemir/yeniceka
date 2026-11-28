@@ -26,17 +26,18 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Products</h4>
+          <h2 class="footer-heading">Products</h2>
           <ul>
             <li><a href="cattle-slaughter-equipment">Cattle Lines</a></li>
             <li><a href="small-ruminant-slaughter-equipment">Small Ruminants</a></li>
+            <li><a href="/en/sheep-restraining-and-lifting-machine">Sheep Restraining &amp; Lifting</a></li>
             <li><a href="sacrificial-slaughter-hygiene-equipment">Hygiene</a></li>
             <li><a href="sacrificial-slaughter-deboning-equipment">Deboning</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Company</h4>
+          <h2 class="footer-heading">Company</h2>
           <ul>
             <li><a href="about-us">About Us</a></li>
             <li><a href="references">References</a></li>
@@ -46,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Support</h4>
+          <h2 class="footer-heading">Support</h2>
           <ul>
             <li><a href="contact">Contact</a></li>
             <li><a href="references">References</a></li>

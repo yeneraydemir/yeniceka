@@ -27,10 +27,11 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="col-lg-1 col-md-2 footer-spacer" aria-hidden="true"></div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>المنتجات</h4>
+          <h2 class="footer-heading">المنتجات</h2>
           <ul>
             <li><a href="/ar/cattle-slaughter-equipment">ذبح الأبقار</a></li>
             <li><a href="/ar/small-ruminant-slaughter-equipment">ذبح الأغنام</a></li>
+            <li><a href="/ar/sheep-restraining-and-lifting-machine">تثبيت ورفع الأغنام</a></li>
             <li><a href="/ar/slaughter-products">منتجات الذبح</a></li>
             <li><a href="/ar/hygiene-equipment">معدات النظافة</a></li>
             <li><a href="/ar/deboning-packaging">معدات التقطيع</a></li>
@@ -38,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>الشركة</h4>
+          <h2 class="footer-heading">الشركة</h2>
           <ul>
             <li><a href="/ar/about-us">من نحن</a></li>
             <li><a href="/ar/references">المراجع</a></li>
@@ -48,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>الدعم</h4>
+          <h2 class="footer-heading">الدعم</h2>
           <ul>
             <li><a href="/ar/contact">اتصل بنا</a></li>
             <li><a href="/ar/references">المراجع</a></li>

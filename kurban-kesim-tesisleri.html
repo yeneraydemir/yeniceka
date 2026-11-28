@@ -37,9 +37,11 @@
   <meta name="twitter:title" content="Kurban Kesim Tesisleri Ekipmanları | Kanca, Testere ve Hijyen Sistemleri">
   <meta name="twitter:description" content="Kurban kesim alanları için kesim hücresi, kanama rayı, işleme hattı, vinç ve platform ekipmanlarını inceleyin.">
   <meta name="twitter:image" content="https://cekamezbaha.com/assets/img/buyukbas/ikiz-ray-isleme-hatti.webp">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="./assets/css/main.css?v=1.1.0">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/bootstrap.site.min.css?v=20261128">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261128">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261128">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -135,7 +137,7 @@
       --surface-hover: #edf0f6;
       --default-color: #111827;
       --heading-color: #050816;
-      --text-muted: #6b7280;
+      --text-muted: #5f6675;
       --accent-color: #b0121f;
       --accent-secondary: #f97316;
       --accent-soft: #fee2e2;
@@ -392,7 +394,7 @@
     }
     .vy6h-badge.new { background: #16a34a; }
     .vy6h-badge.pop { background: var(--accent-secondary); }
-    .vy6h-badge.pending { background: #6b7280; }
+    .vy6h-badge.pending { background: #5f6675; }
     .vy6h-image-placeholder {
       font-size: 0.9rem;
       font-weight: 700;
@@ -904,7 +906,7 @@ function renderProducts() {
       : "";
     const imageBlock = currentImage
       ? `<div class="vy6h-img-wrap">
-            <img class="vy6h-product-img" id="productImg-${i}" src="${currentImage}" alt="${p.title}"/>
+            <img class="vy6h-product-img" id="productImg-${i}" loading="lazy" decoding="async" src="${currentImage}" alt="${p.title}"/>
             ${galleryControls}
             <span class="vy6h-badge">${p.badge}</span>
             <button class="vy6h-quick">Hızlı Bakış</button>
@@ -924,7 +926,7 @@ function renderProducts() {
             ${p.tags.map(tag => `<span class="vy6h-tag">${tag}</span>`).join('')}
           </div>
           <div class="vy6h-footer">
-            <a class="vy6h-cta">Detay <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></a>
+            <span class="vy6h-cta">Detay <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
             <div class="vy6h-mat"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> ${p.tags[0]}</div>
           </div>
         </div>
@@ -1028,9 +1030,9 @@ function closeModalIfBg(e) { if (e.target === document.getElementById('modal')) 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 renderProducts();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="./assets/js/main.js"></script>
-<script src="./navbarss.js"></script>
-<script src="./footer.js"></script>
+<script src="/assets/js/bootstrap.min.js?v=20261128" defer></script>
+<script src="/assets/js/main.js?v=20261128" defer></script>
+<script src="./navbarss.js?v=20261128" defer></script>
+<script src="./footer.js?v=20261128" defer></script>
 </body>
 </html>

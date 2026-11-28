@@ -161,6 +161,27 @@ document.addEventListener("DOMContentLoaded", () => {
       ar: "/ar/sacrificial-slaughter-facilities",
       ben: "/ben/sacrificial-slaughter-facilities"
     },
+    product_small_lift: {
+      tr: "/kucukbas-kaldirma-makinesi",
+      en: "/en/small-ruminant-lifting-machine",
+      ru: "/ru/mashina-dlya-podema-mrs",
+      ar: "/ar/small-ruminant-lifting-machine",
+      ben: "/ben/small-ruminant-lifting-machine"
+    },
+    product_small_elevator: {
+      tr: "/kucukbas-kaldirma-elevatoru",
+      en: "/en/small-ruminant-lifting-elevator",
+      ru: "/ru/elevator-dlya-podema-mrs",
+      ar: "/ar/small-ruminant-lifting-elevator",
+      ben: "/ben/small-ruminant-lifting-elevator"
+    },
+    product_sheep_restrain_lift: {
+      tr: "/koyun-sabitleme-ve-kaldirma-makinasi",
+      en: "/en/sheep-restraining-and-lifting-machine",
+      ru: "/ru/mashina-fiksacii-i-podema-ovec",
+      ar: "/ar/sheep-restraining-and-lifting-machine",
+      ben: "/ben/sheep-restraining-and-lifting-machine"
+    },
     facility_industrial: {
       tr: "/endustriyel-mezbaha-tesisi-kurulumu",
       en: "/en/industrial-slaughterhouse-facility",
@@ -170,6 +191,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // slug (dosya adı) -> PAGE_MAP key'i
   const SLUG_TO_KEY = {
+    "kucukbas-kaldirma-makinesi": "product_small_lift",
+    "small-ruminant-lifting-machine": "product_small_lift",
+    "mashina-dlya-podema-mrs": "product_small_lift",
+    "kucukbas-kaldirma-elevatoru": "product_small_elevator",
+    "small-ruminant-lifting-elevator": "product_small_elevator",
+    "elevator-dlya-podema-mrs": "product_small_elevator",
+    "koyun-sabitleme-ve-kaldirma-makinasi": "product_sheep_restrain_lift",
+    "sheep-restraining-and-lifting-machine": "product_sheep_restrain_lift",
+    "mashina-fiksacii-i-podema-ovec": "product_sheep_restrain_lift",
     "soguk-oda-mezbaha": "product_coldroom",
     "cold-room-slaughterhouse": "product_coldroom",
     "dairesel-kesim-makinesi": "product_circular",
@@ -307,13 +337,59 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   /* ----------------- 2) HEADER HTML EKLE ----------------- */
+  /* ----------------- 1b) ÜRÜNLER MENÜSÜ (masaüstünde mega menü, mobilde sade liste) ----------------- */
+  const hasPage = (key) => !!(PAGE_MAP[key] && PAGE_MAP[key][CURRENT_LANG]);
+
+  const PRODUCT_CATS = [
+    { key: "product_cattle", icon: "bi-diagram-3",
+      title: ["Büyükbaş Kesim Ekipmanları", "Cattle Equipment", "Оборудование для КРС", "معدات ذبح الأبقار", "গরু জবাই সরঞ্জাম"],
+      desc: ["Kanama, deri yüzme ve iç organ hatları", "Bleeding, skinning and evisceration lines", "Линии обескровливания, съёмки шкуры и нутровки", "خطوط النزف والسلخ ونزع الأحشاء", "রক্তক্ষরণ, চামড়া ছাড়ানো ও নাড়িভুঁড়ি লাইন"] },
+    { key: "product_small", icon: "bi-diagram-3-fill",
+      title: ["Küçükbaş Kesim Ekipmanları", "Small Ruminant Equipment", "Оборудование для МРС", "معدات ذبح الأغنام", "ছোট পশু জবাই সরঞ্জাম"],
+      desc: ["Sabitleme, kaldırma ve işleme hatları", "Restraint, lifting and processing lines", "Линии фиксации, подъёма и переработки", "خطوط التثبيت والرفع والمعالجة", "স্থিরকরণ, উত্তোলন ও প্রক্রিয়াকরণ লাইন"] },
+    { key: "product_hygiene", icon: "bi-droplet",
+      title: ["Hijyen Ekipmanları", "Hygiene Equipment", "Гигиеническое оборудование", "معدات النظافة", "স্বাস্থ্যবিধি সরঞ্জাম"],
+      desc: ["Lavabo, sterilizatör ve hijyen bariyerleri", "Hand wash units, sterilisers and hygiene barriers", "Раковины, стерилизаторы и санпропускники", "مغاسل ومعقمات وحواجز صحية", "হাত ধোয়া, জীবাণুমুক্তকারী ও হাইজিন ব্যারিয়ার"] },
+    { key: "product_deboning", icon: "bi-box-seam",
+      title: ["Parçalama &amp; Paketleme", "Deboning &amp; Packaging", "Обвалка и упаковка", "التقطيع والتغليف", "কাটিং ও প্যাকেজিং"],
+      desc: ["Karkas testere ve parçalama istasyonları", "Carcass saws and deboning stations", "Пилы для туш и участки обвалки", "مناشير الذبائح ومحطات التقطيع", "কারকাস করাত ও কাটিং স্টেশন"] },
+    { key: "product_coldroom", icon: "bi-snow",
+      title: ["Soğuk Oda Sistemleri", "Cold Room Systems", "Холодильные камеры", "أنظمة الغرف الباردة", "কোল্ড রুম সিস্টেম"],
+      desc: ["Bekleme rayları ve soğuk muhafaza", "Holding rails and cold storage", "Подвесные пути и холодное хранение", "سكك التعليق والتخزين البارد", "হোল্ডিং রেল ও শীতল সংরক্ষণ"] }
+  ];
+
+  const PRODUCT_FEATURED = [
+    { key: "product_circular", title: ["Dairesel Kesim Makinesi", "Circular Slaughter Machine", "Круговая машина убоя", "آلة القطع الدائرية", "বৃত্তাকার কাটিং মেশিন"] },
+    { key: "product_brisket_saw", title: ["Döş Açma Testeresi", "Brisket Opening Saw", "Пила для вскрытия грудины", "منشار فتح الصدر", "বুক খোলার করাত"] },
+    { key: "product_sheep_restrain_lift", title: ["Koyun Sabitleme ve Kaldırma", "Sheep Restraining &amp; Lifting", "Фиксация и подъём овец", "تثبيت ورفع الأغنام", "ভেড়া স্থিরকরণ ও উত্তোলন"] },
+    { key: "product_small_lift", title: ["Küçükbaş Kaldırma Makinesi", "Small Ruminant Lifting Machine", "Машина для подъёма МРС", "آلة رفع الأغنام والماعز", "ছোট পশু উত্তোলন মেশিন"] },
+    { key: "product_small_elevator", title: ["Küçükbaş Kaldırma Elevatörü", "Small Ruminant Lifting Elevator", "Элеватор для подъёма МРС", "مصعد رفع الأغنام والماعز", "ছোট পশু উত্তোলন এলিভেটর"] }
+  ];
+
+  const productsMenuHTML = () => {
+    const cats = PRODUCT_CATS.filter((c) => hasPage(c.key)).map((c) => `
+            <li class="mega-cat"><a href="${urlFor(c.key)}">
+              <span class="mega-ico" aria-hidden="true"><i class="bi ${c.icon}"></i></span>
+              <span class="mega-txt"><span class="mega-title">${t(...c.title)}</span><span class="mega-desc">${t(...c.desc)}</span></span>
+            </a></li>`).join("");
+    const feats = PRODUCT_FEATURED.filter((f) => hasPage(f.key)).map((f) => `
+                <a class="mega-chip" href="${urlFor(f.key)}">${t(...f.title)}<i class="bi bi-arrow-right" aria-hidden="true"></i></a>`).join("");
+    return `${cats}
+            <li class="mega-side">
+              <div class="mega-side-inner">
+                <p class="mega-label">${t("Öne Çıkan Makineler", "Featured Machines", "Популярные машины", "آلات مميزة", "বিশেষ মেশিন")}</p>${feats}
+                <a class="mega-all" href="${urlFor("products")}">${t("Tüm ürünleri gör", "View all products", "Все продукты", "عرض جميع المنتجات", "সব পণ্য দেখুন")}<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </li>`;
+  };
+
   const headerHTML = `
 <header id="header" class="header d-flex align-items-center fixed-top">
   <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
     <!-- LOGO -->
     <a href="${urlFor("home")}" class="logo d-flex align-items-center me-auto me-xl-0">
-      <img class="img-fluid" src="/assets/img/logo/ceka-bull.png" alt="Ceka Mezbaha Sistemleri logosu" title="Ceka Mezbaha Sistemleri logosu">
+      <img class="img-fluid" src="/assets/img/logo/ceka-bull.png" width="150" height="150" alt="Ceka Mezbaha Sistemleri logosu" title="Ceka Mezbaha Sistemleri logosu">
       <h5 class="logo-text">CEKA</h5>
     </a>
 
@@ -324,16 +400,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <li><a href="${urlFor("about")}">${t("Hakkımızda", "About", "О нас", "من نحن", "আমাদের সম্পর্কে")}</a></li>
 
         <!-- Ürünler dropdown -->
-        <li class="dropdown">
+        <li class="dropdown mega-dropdown">
           <a href="${urlFor("products")}" class="cursor-default">
             <span>${t("Ürünler", "Products", "Продукты", "المنتجات", "পণ্য")}</span>
             <i class="bi bi-chevron-down toggle-dropdown"></i>
           </a>
-          <ul>
-            <li><a href="${urlFor("product_cattle")}">${t("Büyükbaş Kesim Ekipmanları", "Cattle Equipment", "Оборудование для КРС", "معدات ذبح الأبقار", "গরু জবাই সরঞ্জাম")}</a></li>
-            <li><a href="${urlFor("product_small")}">${t("Küçükbaş Kesim Ekipmanları", "Small Ruminant Equipment", "Оборудование для МРС", "معدات ذبح الأغنام", "ছোট পশু জবাই সরঞ্জাম")}</a></li>
-            <li><a href="${urlFor("product_hygiene")}">${t("Hijyen Ekipmanları", "Hygiene Equipment", "Гигиеническое оборудование", "معدات النظافة", "স্বাস্থ্যবিধি সরঞ্জাম")}</a></li>
-            <li><a href="${urlFor("product_deboning")}">${t("Parçalama &amp; Paketleme", "Deboning &amp; Packaging", "Обвалка и упаковка", "التقطيع والتغليف", "কাটিং ও প্যাকেজিং")}</a></li>
+          <ul class="mega-menu">${productsMenuHTML()}
           </ul>
         </li>
 

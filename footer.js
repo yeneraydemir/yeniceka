@@ -75,18 +75,19 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="col-lg-1 col-md-2 footer-spacer" aria-hidden="true"></div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Ürünler</h4>
+          <h2 class="footer-heading">Ürünler</h2>
           <ul>
             <li><a href="${u("product_cattle")}">Büyükbaş Kesim</a></li>
             <li><a href="${u("product_small")}">Küçükbaş Kesim</a></li>
             <li><a href="/dairesel-kesim-makinesi">Dairesel Kesim Makinesi</a></li>
+            <li><a href="/koyun-sabitleme-ve-kaldirma-makinasi">Koyun Sabitleme ve Kaldırma</a></li>
             <li><a href="${u("product_hygiene")}">Hijyen Ekipmanları</a></li>
             <li><a href="${u("product_deboning")}">Parçalama Ekipmanları</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Kurumsal</h4>
+          <h2 class="footer-heading">Kurumsal</h2>
           <ul>
             <li><a href="${u("about")}">Hakkımızda</a></li>
             <li><a href="${u("refs")}">Referanslar</a></li>
@@ -96,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Destek</h4>
+          <h2 class="footer-heading">Destek</h2>
           <ul>
             <li><a href="${u("contact")}">İletişim</a></li>
             <li><a href="${u("refs")}">Referanslar</a></li>

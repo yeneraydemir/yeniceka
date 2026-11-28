@@ -106,9 +106,11 @@
 <meta name="msapplication-TileImage" content="./assets/favicon/ms-icon-144x144.png">
 <meta name="msapplication-config" content="./assets/favicon/browserconfig.xml">
 <meta name="theme-color" content="#ffffff">
-<link href="./assets/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-<link rel="stylesheet" href="./assets/css/main.css?v=1.1.0">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/bootstrap.site.min.css?v=20261128">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261128">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261128">
   </head>
 
 <style>
@@ -185,6 +187,7 @@
                 </button>
             </div>
 
+            <h2 class="visually-hidden">Ürünler</h2>
             <div class="vfh6b8_products-grid" id="productsGrid"></div>
         </div>
     </div>
@@ -196,7 +199,7 @@
                     <h2>Küçükbaş Kesim Ekipmanları Nelerdir?</h2>
                     <p>Küçükbaş kesim hattı planlanırken sabitleme, kaldırma, askılama, kuzu işleme kancası, işleme aktarma platformu, koyun kuzu kanama kancaları, iç organ taşıma ve kelle ciğer toplama ekipmanlarının birlikte değerlendirilmesi gerekir. Doğru ürün kombinasyonu hem kapasiteyi artırır hem de hijyen ve operatör güvenliği açısından daha dengeli bir süreç oluşturur.</p>
                     <h3>Koyun Kaldırma Ünitesi ve Koyun Asma Arabası</h3>
-                    <p>Koyun kaldırma ünitesi, küçükbaş karkasların hatta kontrollü şekilde alınmasına yardımcı olurken; koyun asma arabası taşıma ve sıralama aşamalarını hızlandırır. Bu ekipmanlar iç organ ve kelle ciğer hatlarıyla birlikte kullanıldığında küçükbaş mezbaha akışını daha düzenli hale getirir.</p>
+                    <p>Koyun kaldırma ünitesi, küçükbaş karkasların hatta kontrollü şekilde alınmasına yardımcı olurken; koyun asma arabası taşıma ve sıralama aşamalarını hızlandırır. Bu ekipmanlar iç organ ve kelle ciğer hatlarıyla birlikte kullanıldığında küçükbaş mezbaha akışını daha düzenli hale getirir. Detaylar için <a href="/kucukbas-kaldirma-makinesi">küçükbaş kaldırma makinesi</a>, <a href="/kucukbas-kaldirma-elevatoru">küçükbaş kaldırma elevatörü</a> ve <a href="/koyun-sabitleme-ve-kaldirma-makinasi">koyun sabitleme ve kaldırma makinası</a> sayfalarını inceleyebilirsiniz.</p>
                 </div>
             </div>
         </div>
@@ -220,7 +223,7 @@
         </div>
     </div>
 
-    <script src="./assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js?v=20261128" defer></script>
     <script>
         const products = [
             {
@@ -389,8 +392,8 @@
 
         renderProducts();
     </script>
-<script src="./assets/js/main.js"></script>
-<script src="./navbarss.js"></script>
-<script src="./footer.js"></script>
+<script src="/assets/js/main.js?v=20261128" defer></script>
+<script src="./navbarss.js?v=20261128" defer></script>
+<script src="./footer.js?v=20261128" defer></script>
 </body>
 </html>

@@ -26,17 +26,18 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Продукты</h4>
+          <h2 class="footer-heading">Продукты</h2>
           <ul>
             <li><a href="/ru/oborudovanie-dlya-zaboya-krs">Убой КРС</a></li>
             <li><a href="/ru/oborudovanie-dlya-zaboya-mrs">Убой МРС</a></li>
+            <li><a href="/ru/mashina-fiksacii-i-podema-ovec">Фиксация и подъём овец</a></li>
             <li><a href="/ru/gigiyenicheskoe-oborudovanie">Гигиеническое оборудование</a></li>
             <li><a href="/ru/obvalka-i-upakovka">Обвалка и упаковка</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>О компании</h4>
+          <h2 class="footer-heading">О компании</h2>
           <ul>
             <li><a href="/ru/o-nas">О нас</a></li>
             <li><a href="/ru/referensy">Референсы</a></li>
@@ -46,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Поддержка</h4>
+          <h2 class="footer-heading">Поддержка</h2>
           <ul>
             <li><a href="/ru/kontakty">Контакты</a></li>
             <li><a href="/ru/referensy">Референсы</a></li>

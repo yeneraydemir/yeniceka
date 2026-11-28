@@ -75,7 +75,16 @@ document.addEventListener("DOMContentLoaded", () => {
 // WhatsApp teklif formu
 (function () {
   var s = document.createElement("script");
-  s.src = new URL("../assets/js/whatsapp.js?v=2026112804", (document.currentScript && document.currentScript.src) || location.href).href;
+  s.src = new URL("../assets/js/whatsapp.js?v=2026112806", (document.currentScript && document.currentScript.src) || location.href).href;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+
+// Kaydırma animasyonu (hafif, sayfa yüklendikten sonra)
+(function () {
+  var base = (document.currentScript && document.currentScript.src) || location.href;
+  var s = document.createElement("script");
+  s.src = new URL("../assets/js/reveal.js?v=2026112806", base).href;
   s.defer = true;
   document.head.appendChild(s);
 })();

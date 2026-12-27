@@ -238,3 +238,55 @@
     .hm-hero > .container { padding-top: 130px; }
     .hm-hero-text { max-width: 400px; margin-block: auto; }
 }
+
+/* ---------- Açılış animasyonu (assets/js/intro.js) ----------
+   html.intro    : 1. aşama, siyah ekranda kırmızı çizgi logolu hapa dönüşür
+   html.intro-go : 2. aşama, hap header'ın yerine oturur, giriş sahnesi açılır
+   Oturumda bir kez oynar; "azaltılmış hareket" tercihinde hiç başlamaz. */
+.hm-intro { display: none; }
+html.intro .hm-intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 3000; background: #000; }
+.hm-intro-pill { position: relative; display: flex; align-items: center; gap: 18px; padding: 18px 44px 18px 34px; border-radius: 999px; background: #fff; color: #0b1020; }
+[dir="rtl"] .hm-intro-pill { padding: 18px 34px 18px 44px; }
+.hm-intro-pill img { display: block; width: auto; height: 84px; }
+.hm-intro-pill span { font: 800 3rem/1 var(--heading-font); letter-spacing: .04em; }
+html.intro .header, html.intro .wa-fab { opacity: 0; transition: none; }
+html.intro .hm-hero-bg { filter: brightness(0); }
+html.intro .hm-hero::after, html.intro .hm-hero-text > *, html.intro .hm-hero-bar li { opacity: 0; }
+
+html.intro .hm-intro-pill { animation: introPill .85s both; }
+html.intro .hm-intro-pill img { animation: introRise .42s .48s cubic-bezier(.2, .8, .2, 1) both; }
+html.intro .hm-intro-pill span { animation: introWord .45s .56s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes introPill {
+    0% { clip-path: inset(calc(50% - 2px) 50% round 999px); background: #d42435; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+    46% { clip-path: inset(calc(50% - 2px) 0 round 999px); background: #d42435; animation-timing-function: cubic-bezier(.3, .9, .2, 1); }
+    100% { clip-path: inset(0 0 round 999px); background: #fff; }
+}
+@keyframes introRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes introWord { from { opacity: 0; letter-spacing: .34em; } to { opacity: 1; letter-spacing: .04em; } }
+
+html.intro-go .hm-intro { background: none; pointer-events: none; animation: introBack .5s both; }
+html.intro-go .hm-intro-pill, html.intro-go .hm-intro-pill > * { animation: none; }
+html.intro-go .hm-hero-bg { animation: introBull 1.7s .1s cubic-bezier(.35, 0, .25, 1) both; }
+html.intro-go .hm-hero::after { animation: introFade 1.4s .5s ease both; }
+html.intro-go .hm-hero-text > h1 { opacity: 1; }
+html.intro-go .hm-word { animation: introUp .8s calc(.4s + var(--i) * .09s) cubic-bezier(.16, .84, .3, 1) both; }
+html.intro-go .hm-hero-text > p { animation: introUp .7s .75s cubic-bezier(.16, .84, .3, 1) both; }
+html.intro-go .hm-hero-text > .hm-actions { animation: introUp .7s .87s cubic-bezier(.16, .84, .3, 1) both; }
+html.intro-go .hm-hero-bar li { animation: introUp .7s calc(.95s + var(--i, 0) * .09s) cubic-bezier(.16, .84, .3, 1) both; }
+html.intro-go .hm-hero-bar li:nth-child(2) { --i: 1; }
+html.intro-go .hm-hero-bar li:nth-child(3) { --i: 2; }
+html.intro-go .hm-hero-bar li:nth-child(4) { --i: 3; }
+html.intro-go .wa-fab { opacity: 1; transition: opacity .4s 1.2s; }
+html.intro-landed .header { opacity: 1; }
+html.intro-landed .header .navmenu, html.intro-landed .header .header-lang { animation: introFade .5s both; }
+.hm-word { display: inline-block; }
+@keyframes introBack { from { background: #000; } to { background: transparent; } }
+@keyframes introBull { from { filter: brightness(0); transform: scale(1.07); } to { filter: brightness(1); transform: none; } }
+@keyframes introFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes introUp { from { opacity: 0; transform: translateY(38px); } to { opacity: 1; transform: none; } }
+@media (max-width: 767.98px) {
+    .hm-intro-pill { gap: 12px; padding: 14px 32px 14px 24px; }
+    [dir="rtl"] .hm-intro-pill { padding: 14px 24px 14px 32px; }
+    .hm-intro-pill img { height: 60px; }
+    .hm-intro-pill span { font-size: 2.2rem; }
+}

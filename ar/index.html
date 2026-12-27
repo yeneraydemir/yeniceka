@@ -40,10 +40,21 @@
 <meta name="msapplication-config" content="../assets/favicon/browserconfig.xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" as="image" href="../assets/img/ceka-bull-hero.webp" imagesrcset="../assets/img/ceka-bull-hero-960.webp 960w, ../assets/img/ceka-bull-hero.webp 1536w" imagesizes="(max-width: 991px) 165vw, 1240px" fetchpriority="high">
+<script>
+/* Açılış animasyonu: oturumda bir kez; hareket azaltma tercihi veya arka plan sekmesinde oynamaz */
+(function (d) {
+  try {
+    if (document.hidden || location.hash || sessionStorage.getItem("cekaIntro") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    sessionStorage.setItem("cekaIntro", "1");
+  } catch (e) { return; }
+  d.classList.add("intro");
+  setTimeout(function () { d.classList.remove("intro", "intro-go", "intro-landed"); }, 6000);
+})(document.documentElement);
+</script>
 <link rel="stylesheet" href="../assets/css/bootstrap.site.min.css?v=2026122701">
 <link rel="stylesheet" href="../assets/css/fonts.css?v=2026122701">
 <link rel="stylesheet" href="../assets/css/main.css?v=2026122701">
-<link rel="stylesheet" href="../assets/css/home.css?v=2026122703">
+<link rel="stylesheet" href="../assets/css/home.css?v=2026122801">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:site_name" content="Ceka Mezbaha">
 <meta name="twitter:card" content="summary_large_image">
@@ -113,6 +124,7 @@
 </script>
 </head>
 <body class="theme-light-1 is-home">
+<div class="hm-intro" aria-hidden="true"><div class="hm-intro-pill"><img src="../assets/img/logo/ceka-bull.png" width="150" height="150" alt=""><span>CEKA</span></div></div>
 <main id="main" class="hm">
   <section class="hm-hero">
     <img class="hm-hero-bg" src="../assets/img/ceka-bull-hero.webp" srcset="../assets/img/ceka-bull-hero-960.webp 960w, ../assets/img/ceka-bull-hero.webp 1536w" sizes="(max-width: 991px) 165vw, 1240px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="الثور الأسود، رمز علامة Ceka">
@@ -258,5 +270,6 @@
 <script src="../assets/js/main.js?v=2026122701" defer></script>
 <script src="./navbars.js?v=2026122701" defer></script>
 <script src="./footer.js?v=2026122701" defer></script>
+<script src="../assets/js/intro.js?v=2026122801" defer></script>
 </body>
 </html>

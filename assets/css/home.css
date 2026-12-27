@@ -55,14 +55,16 @@
 .hm-chips li { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; background: var(--hm-mist); color: var(--heading-color); font-size: .92rem; font-weight: 600; line-height: 1.3; }
 .hm-chips svg { flex: 0 0 auto; color: var(--hm-red); }
 
-/* ---------- Hero: fabrika fotoğrafı, altta ürün grupları ---------- */
-.hm-hero { position: relative; display: flex; margin: 12px; min-height: clamp(640px, calc(100svh - 24px), 940px); border-radius: clamp(40px, 4.4vw, 60px); overflow: hidden; background: var(--hm-ink); color: #fff; }
-.hm-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
-.hm-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 16, 32, .96), rgba(11, 16, 32, .74) 38%, rgba(11, 16, 32, .34) 60%, rgba(11, 16, 32, 0) 80%); }
-.hm-hero > .container { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; padding-top: 130px; padding-bottom: 32px; }
-.hm-hero h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 5.4rem); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; color: #fff; }
+/* ---------- Hero: siyah zeminde marka boğası, altta ürün grupları ---------- */
+.hm-hero { position: relative; display: flex; min-height: clamp(660px, 100svh, 960px); border-radius: 0 0 clamp(40px, 5vw, 72px) clamp(40px, 5vw, 72px); overflow: hidden; background: #000; color: #fff; }
+.hm-hero-bg { position: absolute; top: 12%; inset-inline-end: -7%; width: auto; max-width: none; height: 86%; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.hm-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 70% 100%, rgba(176, 18, 31, .42), transparent 70%); pointer-events: none; }
+[dir="rtl"] .hm-hero::after { transform: scaleX(-1); }
+.hm-hero > .container { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 32px; padding-top: 124px; padding-bottom: 32px; }
+.hm-hero-text { max-width: 620px; margin-block: auto; }
+.hm-hero h1 { margin: 0; max-width: 10ch; font-size: clamp(2.5rem, 6.2vw, 5.8rem); font-weight: 800; line-height: 1; letter-spacing: -.035em; color: #fff; }
 .hm-hero-text p { margin: 18px 0 30px; max-width: 62ch; font-size: clamp(1.08rem, 1.5vw, 1.35rem); line-height: 1.5; color: #e6eaf2; }
-.hm-hero-long h1 { font-size: clamp(2.2rem, 4.9vw, 4.4rem); }
+.hm-hero-long h1 { max-width: none; font-size: clamp(2.2rem, 4.8vw, 4.4rem); }
 .hm-hero-long .hm-hero-text p { font-size: clamp(1rem, 1.2vw, 1.14rem); }
 .hm-hero-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .hm-hero-bar a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 8px; padding-inline-end: 20px; border-radius: 999px; background: #fff; color: var(--hm-ink); font: 700 1.02rem/1.25 var(--heading-font); transition: background-color .25s, color .25s; }
@@ -180,10 +182,12 @@
     .hm-mach-row li { scroll-snap-align: center; }
 }
 @media (max-width: 991.98px) {
-    .hm-hero { margin: 0; min-height: 100svh; border-radius: 0 0 44px 44px; }
-    .hm-hero-bg { height: clamp(400px, 56svh, 620px); object-position: 36% 50%; }
-    .hm-hero::after { background: linear-gradient(180deg, rgba(11, 16, 32, 0) 210px, rgba(11, 16, 32, .82) 310px, var(--hm-ink) clamp(396px, calc(56svh - 4px), 616px)); }
-    .hm-hero > .container { gap: 28px; padding-top: 300px; padding-bottom: 76px; }
+    .hm-hero { min-height: 100svh; border-radius: 0 0 44px 44px; }
+    .hm-hero-bg { top: 88px; inset-inline-end: -45%; width: 165%; height: auto; }
+    .hm-hero::after { background: radial-gradient(90% 46% at 75% 100%, rgba(176, 18, 31, .42), transparent 72%); }
+    .hm-hero-text { max-width: none; margin-block: auto 0; }
+    .hm-hero h1 { max-width: none; }
+    .hm-hero > .container { gap: 28px; padding-top: calc(88px + 66vw); padding-bottom: 76px; }
     .hm-hero .hm-btn { padding-inline: 20px; }
     .hm-hero-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .hm-hero-bar a { gap: 10px; padding: 6px; padding-inline-end: 12px; font-size: .88rem; }
@@ -227,9 +231,10 @@
     .hm-cta-text { text-align: center; }
     .hm-cta .hm-btn { width: 100%; }
 }
-/* Tablet: fotoğraf tüm alanı kaplar */
+/* Tablet: boğa sağda, metin solda */
 @media (min-width: 600px) and (max-width: 991.98px) {
-    .hm-hero { min-height: min(100svh, 900px); }
-    .hm-hero-bg { height: 100%; }
-    .hm-hero::after { background: linear-gradient(0deg, rgba(11, 16, 32, .97) 25%, rgba(11, 16, 32, .74) 48%, rgba(11, 16, 32, 0) 78%); }
+    .hm-hero { min-height: 780px; }
+    .hm-hero-bg { top: 100px; inset-inline-end: -30%; width: 120%; }
+    .hm-hero > .container { padding-top: 130px; }
+    .hm-hero-text { max-width: 400px; margin-block: auto; }
 }

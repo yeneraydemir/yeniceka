@@ -41,9 +41,9 @@
   <meta name="twitter:title" content="معدات مرافق ذبح الأضاحي | أنظمة الخطاف والمنشار والنظافة">
   <meta name="twitter:description" content="افحص خلية الذبح الكلاسيكية، وسكة النزيف، وخط المعالجة، ومعدات الرافعة والمنصة لمرافق ذبح الأضاحي باستخدام صور ميدانية حقيقية.">
   <meta name="twitter:image" content="https://cekamezbaha.com/assets/img/buyukbas/ikiz-ray-isleme-hatti.webp">
-<link rel="stylesheet" href="../assets/css/bootstrap.site.min.css?v=2026112815">
-<link rel="stylesheet" href="../assets/css/fonts.css?v=2026112815">
-<link rel="stylesheet" href="../assets/css/main.css?v=2026112815">
+<link rel="stylesheet" href="../assets/css/bootstrap.site.min.css?v=2026122701">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=2026122701">
+<link rel="stylesheet" href="../assets/css/main.css?v=2026122701">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -567,7 +567,7 @@
       --heading-color: #050816;
       --text-muted: #5f6675;
       --accent-color: #b0121f;
-      --accent-secondary: #f97316;
+      --accent-secondary: #d42435;
       --accent-soft: #fee2e2;
       --accent-outline: #fecaca;
       --contrast-color: #ffffff;
@@ -576,8 +576,8 @@
       --neutral-100: #f3f4f6;
       --neutral-200: #e5e7eb;
       --neutral-700: #374151;
-      --section-dark-bg: #15171b;
-      --section-dark-soft: #1e2228;
+      --section-dark-bg: #0b1020;
+      --section-dark-soft: #151c31;
       --section-dark-text: #e5e7eb;
       --section-dark-muted: #9b9fa8;
     }
@@ -1334,7 +1334,7 @@ function renderProducts() {
          <span class="vy6h-gallery-count" id="galleryCount-${i}">${currentImageIndices[i] + 1}/${images.length}</span>`
       : "";
     const imageBlock = currentImage
-      ؟ `<div class="vy6h-img-wrap">
+      ? `<div class="vy6h-img-wrap">
             <img class="vy6h-product-img" id="productImg-${i}" loading="lazy" decoding="async" src="${currentImage}" alt="${p.title}"/>
             ${galleryControls}
             <span class="vy6h-badge">${p.badge}</span>
@@ -1352,11 +1352,11 @@ function renderProducts() {
           <h3 class="vy6h-title">${p.title}</h3>
           <div class="vy6h-desc">${p.desc}</div>
           <div class="vy6h-tags">
-            ${p.tags.map(tag => `<span class="vy6h-tag">${tag}</span>`).الانضمام('')}
+            ${p.tags.map(tag => `<span class="vy6h-tag">${tag}</span>`).join('')}
           </div>
           <div class="vy6h-footer">
-            <span class="vy6h-cta">Detay <svg xmlns="http://www.w3.org/2000/svg" fill="لا شيء" viewBox="0 0 24 24" stroke-width="2.5" stroke="اللون الحالي"><path stroke-linecap="جولة" stroke-linejoin="جولة" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
-            <div class="vy6h-mat"><svg xmlns="http://www.w3.org/2000/svg" fill="اللون الحالي" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> ${p.tags[0]}</div>
+            <span class="vy6h-cta">التفاصيل <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+            <div class="vy6h-mat"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> ${p.tags[0]}</div>
           </div>
         </div>
       </div>
@@ -1395,34 +1395,34 @@ function updateModalImage() {
   const modalMedia = document.getElementById('modalMedia');
   const modalImg = document.getElementById('modalImg');
   const modalPrev = document.getElementById('modalPrev');
-  const modalNext = document.getElementById('modalPrev');
+  const modalNext = document.getElementById('modalNext');
   const modalCount = document.getElementById('modalCount');
   const product = products[activeModalIndex];
   const images = getProductImages(product);
 
   if (!images.length) {
-    modalMedia.classList.add('مخفي');
-    modalPrev.classList.add('مخفي');
-    modalNext.classList.add('مخفي');
-    modalCount.classList.add('مخفي');
+    modalMedia.classList.add('hidden');
+    modalPrev.classList.add('hidden');
+    modalNext.classList.add('hidden');
+    modalCount.classList.add('hidden');
     modalImg.removeAttribute('src');
     modalImg.alt = '';
     return;
   }
 
-  modalMedia.classList.remove('مخفي');
+  modalMedia.classList.remove('hidden');
   modalImg.src = images[activeModalImageIndex];
   modalImg.alt = product.title;
 
   if (images.length > 1) {
-    modalPrev.classList.remove('مخفي');
-    modalNext.classList.remove('مخفي');
-    modalCount.classList.remove('مخفي');
+    modalPrev.classList.remove('hidden');
+    modalNext.classList.remove('hidden');
+    modalCount.classList.remove('hidden');
     modalCount.textContent = `${activeModalImageIndex + 1}/${images.length}`;
   } else {
-    modalPrev.classList.add('مخفي');
-    modalNext.classList.add('مخفي');
-    modalCount.classList.add('مخفي');
+    modalPrev.classList.add('hidden');
+    modalNext.classList.add('hidden');
+    modalCount.classList.add('hidden');
   }
 }
 
@@ -1434,10 +1434,10 @@ function openModal(i) {
   document.getElementById('modalCat').textContent = p.cat;
   document.getElementById('modalTitle').textContent = p.title;
   document.getElementById('modalDesc').textContent = p.desc;
-  const sg = document.getElementById('modalTitle');
+  const sg = document.getElementById('modalSpecs');
   sg.innerHTML = p.specs.map(s => `<div class="mt1r-spec-item"><small>${s[0]}</small><strong>${s[1]}</strong></div>`).join('');
-  document.getElementById('modal').classList.add('مفتوح');
-  document.body.style.overflow = 'مخفي';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 
 function changeModalImage(direction) {
@@ -1451,17 +1451,17 @@ function changeModalImage(direction) {
 }
 
 function closeModal() {
-  document.getElementById('modal').classList.remove('مفتوح');
+  document.getElementById('modal').classList.remove('open');
   document.body.style.overflow = '';
   activeModalIndex = null;
 }
-function closeModalIfBg(e) { if (e.target="==" document.getElementById('modal')) closeModal(); }
-document.addEventListener('keydown', e => { if (e.key === 'الهروب') CloseModal(); });
+function closeModalIfBg(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 renderProducts();
 </script>
-<script src="../assets/js/bootstrap.min.js?v=2026112815" defer></script>
-<script src="../assets/js/main.js?v=2026112815" defer></script>
-<script src="./navbars.js?v=2026112815" defer></script>
-<script src="./footer.js?v=2026112815" defer></script>
+<script src="../assets/js/bootstrap.min.js?v=2026122701" defer></script>
+<script src="../assets/js/main.js?v=2026122701" defer></script>
+<script src="./navbars.js?v=2026122701" defer></script>
+<script src="./footer.js?v=2026122701" defer></script>
 </body>
 </html>

@@ -68,7 +68,7 @@
 // WhatsApp teklif formu
 (function () {
   var s = document.createElement("script");
-  s.src = new URL("../assets/js/whatsapp.js?v=2026112815", (document.currentScript && document.currentScript.src) || location.href).href;
+  s.src = new URL("../assets/js/whatsapp.js?v=2026122701", (document.currentScript && document.currentScript.src) || location.href).href;
   s.defer = true;
   document.head.appendChild(s);
 })();
@@ -77,7 +77,7 @@
 (function () {
   var base = (document.currentScript && document.currentScript.src) || location.href;
   var s = document.createElement("script");
-  s.src = new URL("../assets/js/reveal.js?v=2026112815", base).href;
+  s.src = new URL("../assets/js/reveal.js?v=2026122701", base).href;
   s.defer = true;
   document.head.appendChild(s);
 })();
@@ -86,7 +86,7 @@
 (function () {
   var base = (document.currentScript && document.currentScript.src) || location.href;
   var s = document.createElement("script");
-  s.src = new URL("../assets/js/scroll-ui.js?v=2026112815", base).href;
+  s.src = new URL("../assets/js/scroll-ui.js?v=2026122701", base).href;
   s.defer = true;
   document.head.appendChild(s);
 })();

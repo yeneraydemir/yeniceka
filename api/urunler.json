@@ -1,0 +1,190 @@
+[
+ {
+  "id": "kesim-hucresi",
+  "name": "Klasik Kesim Hücresi"
+ },
+ {
+  "id": "kaldirma-vinci",
+  "name": "Kaldırma Vinci"
+ },
+ {
+  "id": "sigir-kaldirma-elevatoru",
+  "name": "Sığır Kaldırma Elevatörü CEKA"
+ },
+ {
+  "id": "aktarma-vinci",
+  "name": "Aktarma Vinci"
+ },
+ {
+  "id": "kanama-hatti",
+  "name": "Kanama Hattı Otomatik - Manuel"
+ },
+ {
+  "id": "isleme-hatti",
+  "name": "İşleme Hattı Otomatik - Manuel"
+ },
+ {
+  "id": "aktarma-platformu",
+  "name": "Aktarma Platformu"
+ },
+ {
+  "id": "kuyruk-acma-platformu",
+  "name": "Kuyruk Açma Platformu"
+ },
+ {
+  "id": "deri-yuzme-makinesi",
+  "name": "Deri Yüzme Full Otomatik Makinesi CEKA"
+ },
+ {
+  "id": "deri-yuzme-platformu",
+  "name": "Deri Yüzme Platformu"
+ },
+ {
+  "id": "iskembe-platformu",
+  "name": "İşkembe Platformu"
+ },
+ {
+  "id": "iskembe-konveyoru",
+  "name": "İşkembe Platformu Konveyörü"
+ },
+ {
+  "id": "karkas-platformu",
+  "name": "Karkas Platformu"
+ },
+ {
+  "id": "ceyrekleme-elevatoru",
+  "name": "Çeyrekleme Elevatörü"
+ },
+ {
+  "id": "ceyrekleme-makinesi",
+  "name": "Çeyrekleme Makinesi CEKA"
+ },
+ {
+  "id": "kanama-kancasi",
+  "name": "Büyükbaş Kanama Kancası"
+ },
+ {
+  "id": "sigir-isleme-kancasi",
+  "name": "Sığır İşleme Kancası"
+ },
+ {
+  "id": "kanama-kanali",
+  "name": "Kanama Kanalı"
+ },
+ {
+  "id": "ic-organ-arabasi",
+  "name": "İç Organ Taşıma Arabası"
+ },
+ {
+  "id": "karkas-kantari",
+  "name": "Karkas Tartım Kantarı"
+ },
+ {
+  "id": "kelle-ciger-kancalari",
+  "name": "Kelle-Ciğer Asma Kancaları"
+ },
+ {
+  "id": "kelle-ciger-konveyor",
+  "name": "Kelle Ciğer Konveyör Hattı"
+ },
+ {
+  "id": "kanca-indirme-makinesi",
+  "name": "Kanama Kancası İndirme Makinesi CEKA"
+ },
+ {
+  "id": "kucukbas-isleme-hatti",
+  "name": "Küçükbaş Otomatik İşleme Hattı"
+ },
+ {
+  "id": "kucukbas-deri-yuzme",
+  "name": "Küçükbaş Deri Yüzme Makinesi"
+ },
+ {
+  "id": "kanama-izgarasi",
+  "name": "Kanama Izgarası"
+ },
+ {
+  "id": "kucukbas-kelle-ciger-arabasi",
+  "name": "Kelle-Ciğer Arabası"
+ },
+ {
+  "id": "kuzu-kanama-kancasi",
+  "name": "Kuzu Kanama Kancası"
+ },
+ {
+  "id": "kuzu-isleme-kancasi",
+  "name": "Kuzu İşleme Kancası"
+ },
+ {
+  "id": "kucukbas-aktarma-platformu",
+  "name": "İşleme Aktarma Platformu"
+ },
+ {
+  "id": "el-yikama-lavabo",
+  "name": "El Yıkama Lavabo Çözümleri"
+ },
+ {
+  "id": "bicak-sterilizatoru",
+  "name": "Bıçak Sterilizasyon Çözümleri"
+ },
+ {
+  "id": "hijyenik-turnike",
+  "name": "Hijyenik Geçiş Turnikesi"
+ },
+ {
+  "id": "yikama-tezgahi",
+  "name": "Yıkama Tezgahı"
+ },
+ {
+  "id": "dizden-vurmali-lavabo",
+  "name": "Dizden Vurmalı Hijyenik Lavabo ve Sterilizatör"
+ },
+ {
+  "id": "karkas-bolme-testeresi",
+  "name": "Karkas Bölme Testeresi"
+ },
+ {
+  "id": "kesim-tezgahi",
+  "name": "Paslanmaz Kesim Tezgahı"
+ },
+ {
+  "id": "et-yukleme-robotu",
+  "name": "Et Yükleme Robotu"
+ },
+ {
+  "id": "ayak-boynuz-kesme",
+  "name": "Ayak Boynuz Kesme Makinası"
+ },
+ {
+  "id": "et-bekleme-ray-hatti",
+  "name": "Et Bekleme Ray Hattı"
+ },
+ {
+  "id": "cift-rayli-konveyor",
+  "name": "Çift Raylı Soğuk Oda Konveyörü"
+ },
+ {
+  "id": "et-bekleme-odasi",
+  "name": "Et Bekleme Odası"
+ },
+ {
+  "id": "dairesel-kesim-makinesi",
+  "name": "Dairesel Kesim Makinesi"
+ },
+ {
+  "id": "koyun-sabitleme-kaldirma",
+  "name": "Koyun Sabitleme Elevatörü"
+ },
+ {
+  "id": "kucukbas-kaldirma-elevatoru",
+  "name": "Küçükbaş Kaldırma Elevatörü"
+ },
+ {
+  "id": "kucukbas-kaldirma-makinesi",
+  "name": "Küçükbaş Kaldırma Makinesi"
+ },
+ {
+  "id": "dos-acma-testeresi",
+  "name": "Döş Açma Makinası"
+ }
+]

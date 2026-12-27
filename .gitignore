@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.log
+# Teklif formu ayarları (sunucuda oluşturulur; örnek: api/config.sample.php)
+api/config.php

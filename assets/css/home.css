@@ -278,7 +278,7 @@ html.intro-go .hm-hero-bar li:nth-child(3) { --i: 2; }
 html.intro-go .hm-hero-bar li:nth-child(4) { --i: 3; }
 html.intro-go .wa-fab { opacity: 1; transition: opacity .4s 1.2s; }
 html.intro-landed .header { opacity: 1; }
-html.intro-landed .header .navmenu, html.intro-landed .header .header-lang { animation: introFade .5s both; }
+html.intro-landed .header .navmenu, html.intro-landed .header .header-tools { animation: introFade .5s both; }
 .hm-word { display: inline-block; }
 @keyframes introBack { from { background: #000; } to { background: transparent; } }
 @keyframes introBull { from { filter: brightness(0); transform: scale(1.07); } to { filter: brightness(1); transform: none; } }
@@ -290,3 +290,9 @@ html.intro-landed .header .navmenu, html.intro-landed .header .header-lang { ani
     .hm-intro-pill img { height: 60px; }
     .hm-intro-pill span { font-size: 2.2rem; }
 }
+
+/* Hizmet bölgeleri */
+.hm-markets { padding-block: 0 clamp(24px, 3vw, 40px); }
+.hm-refs + .hm-markets { padding-top: clamp(56px, 6vw, 88px); }
+.hm-markets h2 { margin-bottom: 26px; }
+.hm-chips-links { display: flex; flex-wrap: wrap; gap: 12px; }

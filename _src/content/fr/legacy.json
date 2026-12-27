@@ -1,0 +1,479 @@
+{
+ "cats": {
+  "buyukbas": {
+   "url": "/fr/equipements-abattage-bovins",
+   "title": "Équipements et chaîne d’abattage bovins | Ceka",
+   "meta": "Équipements d’abattage pour bovins : box rotatif, box de contention, lignes de saignée et d’habillage, arrache-cuir, plateformes et chariots à viscères.",
+   "h1": "Équipements d’abattage pour bovins<br> <span class=\"fy8k2p\">et chaînes complètes</span>",
+   "crumb": "Équipements d’abattage pour bovins",
+   "lead": "Découvrez nos équipements pour l’abattage des bovins : box rotatif, box de contention classique, ligne de saignée, ligne d’habillage, chariot à viscères et crochets d’habillage.",
+   "blocks": [
+    [
+     "h2",
+     "Quels équipements pour une chaîne d’abattage bovins ?"
+    ],
+    [
+     "p",
+     "Contention, saignée, levage, fente des carcasses, traitement des viscères, crochets et équipements inox se conçoivent ensemble. Un bon accord entre ces éléments protège l’hygiène et agit directement sur la capacité journalière et la sécurité des opérateurs."
+    ],
+    [
+     "h3",
+     "Équipements pour les viscères et les panses"
+    ],
+    [
+     "p",
+     "Plateforme de fente, chariot à viscères, convoyeur à panses, goulotte et convoyeur à têtes et abats rouges accélèrent le flux des abats après l’abattage. Le tri, le transport et le nettoyage deviennent plus ordonnés, plus hygiéniques et plus faciles à tracer."
+    ]
+   ]
+  },
+  "kucukbas": {
+   "url": "/fr/equipements-abattage-ovins-caprins",
+   "title": "Équipements d’abattage ovins et caprins | Ceka",
+   "meta": "Équipements d’abattage pour ovins et caprins : élévateur de contention, machine de levage, crochets de saignée et d’habillage, chariot à viscères et hygiène.",
+   "h1": "Équipements d’abattage pour ovins<br> <span class=\"fy8k2p\">et caprins</span>",
+   "crumb": "Équipements d’abattage pour ovins et caprins",
+   "lead": "Machine de levage, élévateur de contention, crochets de saignée et d’habillage, chariot à viscères, plateforme de transfert et solutions d’hygiène pour moutons, agneaux et chèvres.",
+   "blocks": [
+    [
+     "h2",
+     "Quels équipements pour l’abattage des ovins et des caprins ?"
+    ],
+    [
+     "p",
+     "Contention, levage, suspension, crochets, plateforme de transfert, transport des viscères et collecte des têtes et des foies doivent être étudiés ensemble. La bonne combinaison augmente la capacité et équilibre mieux l’hygiène et la sécurité des opérateurs."
+    ],
+    [
+     "h3",
+     "Machine de levage et chariot de suspension"
+    ],
+    [
+     "p",
+     "La machine de levage met les carcasses d’ovins sur le rail de façon contrôlée ; le chariot de suspension accélère le transport et le classement. Associés aux lignes de viscères et de fressures, ils rendent le flux de l’abattoir plus régulier. Voir aussi la <a href=\"/fr/machine-de-levage-ovins\">machine de levage pour ovins</a>, l’<a href=\"/fr/elevateur-ovins-caprins\">élévateur pour ovins et caprins</a> et la <a href=\"/fr/machine-de-contention-et-de-levage-ovins\">machine de contention et de levage</a>."
+    ]
+   ]
+  },
+  "hijyen": {
+   "url": "/fr/equipements-hygiene-abattoir",
+   "title": "Hygiène et stérilisation en abattoir | Ceka",
+   "meta": "Équipements d’hygiène pour abattoirs et sites de l’Aïd : lave-mains, stérilisateur de couteaux, sas à tourniquet, plonge inox et drainage.",
+   "h1": "Élevez le niveau<br> <span class=\"fy8k2p\">d’hygiène</span>",
+   "crumb": "Équipements d’hygiène",
+   "lead": "Lavage des mains, stérilisation des couteaux, sas d’hygiène et désinfection : des équipements conçus pour rendre l’abattage plus sûr, toute l’année comme pendant l’Aïd.",
+   "blocks": []
+  },
+  "parcalama": {
+   "url": "/fr/equipements-de-decoupe",
+   "title": "Équipements de découpe et d’emballage | Ceka",
+   "meta": "Scie à fendre les carcasses, scie à sternum, coupe-pattes, tables inox et robot de chargement pour accélérer la découpe après l’abattage.",
+   "h1": "Équipements de coupe,<br> <span class=\"fy8k2p\">de découpe et d’emballage</span>",
+   "crumb": "Équipements de découpe",
+   "lead": "Scie à sternum, coupe-pattes, lignes de découpe et postes d’emballage : gérez l’après-abattage avec plus d’hygiène et d’efficacité.",
+   "blocks": [
+    [
+     "h2",
+     "Une découpe plus efficace avec les bons équipements"
+    ],
+    [
+     "p",
+     "Dans la zone de découpe, le choix du matériel compte pour l’hygiène et pour la vitesse. Scie à sternum, coupe-pattes, scie à fendre et postes de travail inox, conçus ensemble, donnent un flux de viande plus régulier."
+    ],
+    [
+     "h3",
+     "À quoi servent la scie à sternum et le coupe-pattes ?"
+    ],
+    [
+     "p",
+     "La scie à sternum ouvre la poitrine de façon contrôlée et précise. Le coupe-pattes et coupe-cornes allège la préparation et le parage. Ces deux machines soutiennent la ligne de découpe dès les premières étapes."
+    ]
+   ]
+  },
+  "soguk": {
+   "url": "/fr/chambre-froide-abattoir",
+   "title": "Chambre froide et stockage en abattoir | Ceka",
+   "meta": "Chambres froides pour abattoir : chambre de ressuage, rail aérien de stockage et convoyeur bi-rail pour maîtriser la chaîne du froid.",
+   "h1": "Chambres froides<br> <span class=\"fy8k2p\">et stockage</span>",
+   "crumb": "Chambres froides et stockage",
+   "lead": "Rail aérien de stockage, convoyeur bi-rail et chambre froide de ressuage : découvrez nos solutions pour le froid en abattoir.",
+   "blocks": [
+    [
+     "h2",
+     "Une chaîne du froid bien organisée"
+    ],
+    [
+     "p",
+     "Quand les rails, la chambre de ressuage et le convoyeur bi-rail sont conçus ensemble, le flux des produits est mieux contrôlé, plus hygiénique et plus facile à tracer. Un stockage bien pensé préserve la qualité des carcasses jusqu’à l’expédition."
+    ],
+    [
+     "h3",
+     "Pourquoi concevoir ensemble la chambre froide et les rails ?"
+    ],
+    [
+     "p",
+     "La chambre froide fournit une température contrôlée ; les rails et le convoyeur font avancer les produits suspendus en ordre. Les opérateurs se déplacent moins, la sécurité du produit y gagne et le flux interne est plus efficace."
+    ]
+   ]
+  }
+ },
+ "machines": {
+  "dairesel-kesim-makinesi": {
+   "url": "/fr/box-rotatif-abattage",
+   "title": "Box rotatif d’abattage pour bovins | Ceka",
+   "meta": "Box rotatif pour l’abattage des bovins : contention contrôlée et travail hygiénique. Version hydraulique ou pneumatique, bâti en inox 304 ou galvanisé.",
+   "eyebrow": "Chaîne d’abattage bovins",
+   "h1": "Box rotatif d’abattage pour bovins",
+   "paras": [
+    "Le box rotatif immobilise le bovin en sécurité et permet un abattage contrôlé. Il réduit l’agitation de l’animal pendant l’abattage, protège l’opérateur et facilite l’hygiène.",
+    "On l’appelle aussi box de contention rotatif ou box d’abattage tournant. Une fois l’animal immobilisé, le bâti tourne de façon contrôlée et l’amène en position d’abattage. Il régularise le flux de la chaîne et peut être fabriqué aux dimensions de votre abattoir.",
+    "L’entraînement peut être hydraulique ou pneumatique selon le besoin. Le bâti est proposé en acier inoxydable 304 ou en acier galvanisé à chaud, pour durer longtemps et se nettoyer facilement.",
+    "Sa conception est compatible avec l’abattage halal. Le serrage équilibré et le mouvement contrôlé donnent un flux régulier. Dimensions et accessoires s’adaptent à l’implantation de votre chaîne."
+   ],
+   "specs": [
+    [
+     "Produit",
+     "Box rotatif d’abattage (box de contention rotatif)"
+    ],
+    [
+     "Utilisation",
+     "Abattage des bovins"
+    ],
+    [
+     "Entraînement",
+     "Hydraulique ou pneumatique (option)"
+    ],
+    [
+     "Matériau du bâti",
+     "Inox 304 ou acier galvanisé à chaud (option)"
+    ],
+    [
+     "Puissance du moteur",
+     "4 kW / 5,2 hp"
+    ],
+    [
+     "Pression",
+     "6 bar"
+    ],
+    [
+     "Longueur",
+     "2000 mm"
+    ],
+    [
+     "Largeur",
+     "2600 mm"
+    ],
+    [
+     "Hauteur",
+     "2500 mm"
+    ],
+    [
+     "Poids",
+     "3000 kg"
+    ],
+    [
+     "Compatible avec l’abattage halal",
+     "Oui"
+    ],
+    [
+     "Accessoires",
+     "Vérin pneumatique, motoréducteur, pupitre de commande"
+    ],
+    [
+     "Contention",
+     "Système de serrage qui réduit l’agitation pendant l’abattage"
+    ],
+    [
+     "Intégration",
+     "Dimensions et implantation adaptées à la chaîne"
+    ]
+   ],
+   "gallery": [
+    [
+     "galeri/buyukbas-mezbaha-devirmeli-sabitleme-makinesi-kumanda-paneli.webp",
+     "Pupitre de commande"
+    ],
+    [
+     "galeri/hidrolik-guc-unitesi-mezbaha-sistemleri-uretim.webp",
+     "Centrale hydraulique"
+    ],
+    [
+     "galeri/ceka-mezbaha-sistemleri-uretim-atolyesi-ic-mekan.webp",
+     "Atelier de fabrication"
+    ],
+    [
+     "galeri/buyukbas-devirmeli-sabitleme-makinesi-uretim-hatti-yakin.webp",
+     "Détail du box rotatif"
+    ]
+   ],
+   "ctaH": "Renseignements et devis",
+   "ctaP": "Contactez-nous pour les détails techniques et un devis adapté à votre projet de box rotatif."
+  },
+  "koyun-sabitleme-kaldirma": {
+   "url": "/fr/machine-de-contention-et-de-levage-ovins",
+   "title": "Machine de contention et de levage pour ovins | Ceka",
+   "meta": "Machine de contention et de levage pour ovins : elle maintient l’animal en sécurité, puis lève la carcasse sur le rail. Conception inox et ergonomique.",
+   "eyebrow": "Chaîne d’abattage ovins et caprins",
+   "h1": "Machine de contention et de levage pour ovins",
+   "paras": [
+    "La machine maintient l’animal en sécurité avant l’abattage, puis lève la carcasse de façon contrôlée et la transfère sur le rail. Contention et levage dans une seule unité : on gagne de la place et de la main-d’œuvre.",
+    "Le système de contention réduit l’agitation de l’animal et protège mieux l’opérateur. Le flux est régulier, adapté à l’abattage halal et au sacrifice de l’Aïd. La cadence reste équilibrée même dans les sites très chargés pendant la fête.",
+    "L’entraînement peut être hydraulique ou pneumatique. Le bâti en inox 304 ou en acier galvanisé à chaud est durable et facile à nettoyer.",
+    "La machine se combine avec les autres équipements de la chaîne ovine : machine de levage, élévateur, crochets et plateforme de transfert."
+   ],
+   "specs": [
+    [
+     "Produit",
+     "Machine de contention et de levage pour ovins"
+    ],
+    [
+     "Utilisation",
+     "Abattage des moutons, agneaux et chèvres"
+    ],
+    [
+     "Fonction",
+     "Contention avant l’abattage et levage après l’abattage"
+    ],
+    [
+     "Entraînement",
+     "Hydraulique ou pneumatique (option)"
+    ],
+    [
+     "Matériau du bâti",
+     "Inox 304 ou acier galvanisé à chaud (option)"
+    ],
+    [
+     "Intégration",
+     "Implantation adaptée au rail de saignée et à la chaîne ovins et caprins"
+    ],
+    [
+     "Compatible avec l’abattage halal",
+     "Oui"
+    ]
+   ],
+   "gallery": [
+    [
+     "kucukbas/koyun-sabitleme.webp",
+     "Unité de contention pour ovins"
+    ],
+    [
+     "kucukbas/kucukbas-sabiltleme-elvatoru.webp",
+     "Élévateur de contention"
+    ],
+    [
+     "kucukbas/kucukbas-sabiltleme-elvatoru-2.webp",
+     "Détail de l’élévateur"
+    ],
+    [
+     "galeri/kucukbas-sabitleme-unitesi-kaldirma-elevatoru.webp",
+     "Contention et levage"
+    ]
+   ],
+   "ctaH": "Renseignements et devis",
+   "ctaP": "Contactez-nous pour les détails techniques et un devis adapté à votre projet de machine de contention et de levage pour ovins."
+  },
+  "kucukbas-kaldirma-elevatoru": {
+   "url": "/fr/elevateur-ovins-caprins",
+   "title": "Élévateur pour ovins et caprins | Ceka",
+   "meta": "Élévateur pour ovins et caprins : il amène les carcasses à hauteur de travail et sur le rail en sécurité. Hydraulique ou pneumatique, bâti inox.",
+   "eyebrow": "Chaîne d’abattage ovins et caprins",
+   "h1": "Élévateur pour ovins et caprins",
+   "paras": [
+    "L’élévateur amène les carcasses de moutons et de chèvres à hauteur de travail en sécurité et les transfère sur le rail. Le mouvement vertical est contrôlé : la carcasse arrive sur la chaîne sans secousses.",
+    "Placé à la sortie de l’unité de contention ou au début de la ligne de saignée, il assure un flux continu. L’opérateur n’a plus à se pencher ni à soulever : le travail est plus ergonomique et plus sûr.",
+    "L’entraînement peut être hydraulique ou pneumatique selon le besoin. Le bâti en inox 304 ou en acier galvanisé à chaud dure longtemps et se nettoie facilement.",
+    "Il s’utilise avec la machine de contention et de levage et avec les autres équipements de la chaîne ovins et caprins."
+   ],
+   "specs": [
+    [
+     "Produit",
+     "Élévateur pour ovins et caprins"
+    ],
+    [
+     "Utilisation",
+     "Abattage des moutons, agneaux et chèvres"
+    ],
+    [
+     "Entraînement",
+     "Hydraulique ou pneumatique (option)"
+    ],
+    [
+     "Matériau du bâti",
+     "Inox 304 ou acier galvanisé à chaud (option)"
+    ],
+    [
+     "Intégration",
+     "Compatible avec l’unité de contention et le rail"
+    ],
+    [
+     "Compatible avec l’abattage halal",
+     "Oui"
+    ]
+   ],
+   "gallery": [
+    [
+     "galeri/kucukbas-sabitleme-unitesi-kaldirma-elevatoru.webp",
+     "Unité de contention et élévateur"
+    ],
+    [
+     "koyun-sabitleme-elevaotru-bangledesh.webp",
+     "Installation sur site"
+    ],
+    [
+     "koyun-sabitleme-elevaotru-bangledesh-2.webp",
+     "Détail de l’élévateur"
+    ],
+    [
+     "kucukbas-kaldirm-makinesi-ceka.webp",
+     "Machine de levage"
+    ]
+   ],
+   "ctaH": "Renseignements et devis",
+   "ctaP": "Contactez-nous pour les détails techniques et un devis adapté à votre projet d’élévateur pour ovins et caprins."
+  },
+  "kucukbas-kaldirma-makinesi": {
+   "url": "/fr/machine-de-levage-ovins",
+   "title": "Machine de levage pour ovins et caprins | Ceka",
+   "meta": "Machine de levage pour ovins et caprins : après l’abattage, elle amène la carcasse sur le rail de façon contrôlée. Bâti inox, travail ergonomique.",
+   "eyebrow": "Chaîne d’abattage ovins et caprins",
+   "h1": "Machine de levage pour ovins et caprins",
+   "paras": [
+    "Après l’abattage, la machine prend au sol les carcasses de moutons et de chèvres et les transfère sur le rail de façon contrôlée. Le levage à la main disparaît : le travail est plus sûr et la cadence reste stable.",
+    "Cet équipement rend plus régulier le passage vers la saignée et la dépouille. Il s’adapte à des implantations variées, du petit site d’abattage de l’Aïd à l’abattoir ovin à forte capacité.",
+    "Le bâti peut être fabriqué en inox 304 ou en acier galvanisé à chaud. Les surfaces faciles à nettoyer et le mécanisme fermé facilitent l’hygiène.",
+    "Si la capacité augmente, elle peut être complétée par un élévateur pour ovins et caprins ou par une machine de contention et de levage."
+   ],
+   "specs": [
+    [
+     "Produit",
+     "Machine de levage pour ovins et caprins"
+    ],
+    [
+     "Utilisation",
+     "Abattage des moutons, agneaux et chèvres"
+    ],
+    [
+     "Fonction",
+     "Levage de la carcasse sur le rail après l’abattage"
+    ],
+    [
+     "Matériau du bâti",
+     "Inox 304 ou acier galvanisé à chaud (option)"
+    ],
+    [
+     "Intégration",
+     "Implantation adaptée au rail de saignée et à la chaîne ovins et caprins"
+    ],
+    [
+     "Compatible avec l’abattage halal",
+     "Oui"
+    ]
+   ],
+   "gallery": [
+    [
+     "kucukbas-kaldirm-makinesi-ceka-2.webp",
+     "Mécanisme de levage"
+    ],
+    [
+     "kucukbas/koyun-kaldirma.webp",
+     "Unité de levage pour ovins"
+    ],
+    [
+     "kucukbas/kucukbas-kaldirma-elevator.webp",
+     "Élévateur"
+    ],
+    [
+     "galeri/kucukbas-otomatik-isleme-hatti.webp",
+     "Chaîne ovins et caprins"
+    ]
+   ],
+   "ctaH": "Renseignements et devis",
+   "ctaP": "Contactez-nous pour les détails techniques et un devis adapté à votre projet de machine de levage pour ovins."
+  },
+  "dos-acma-testeresi": {
+   "url": "/fr/scie-a-sternum",
+   "title": "Scie à sternum pour bovins | Ceka",
+   "meta": "Scie à sternum pour chaîne d’abattage bovins : ouverture contrôlée de la poitrine, coupe équilibrée, entretien simple et nettoyage facile.",
+   "eyebrow": "Équipement de coupe et de découpe",
+   "h1": "Scie à sternum pour bovins",
+   "paras": [
+    "La scie à sternum sert à ouvrir l’os de la poitrine de façon contrôlée sur la chaîne bovine. La coupe est régulière, l’outil se guide facilement et la carcasse arrive plus propre au poste suivant.",
+    "La tête de coupe équilibrée, la prise rigide et l’avance contrôlée rendent l’opération plus stable. Le bâti et les protections sont pensés ensemble pour un usage sûr en milieu humide et intensif.",
+    "Le moteur et la transmission sont logés dans un bâti compact qui limite les vibrations. Le bras, la poignée et les points de guidage aident l’opérateur à suivre la ligne de coupe ; vitesse et précision sont préservées.",
+    "Surfaces de contact en inox, assemblages accessibles au nettoyage et accès facile aux pièces simplifient l’entretien. La scie peut être intégrée selon le projet à la plateforme, au rail et aux postes d’habillage.",
+    "Sur une chaîne bovine, il est utile de la choisir en même temps que les autres équipements d’abattage et de découpe : le poste est mieux accordé et plus efficace."
+   ],
+   "specs": [
+    [
+     "Produit",
+     "Scie à sternum"
+    ],
+    [
+     "Utilisation",
+     "Ouverture de la poitrine des bovins et ligne de découpe"
+    ],
+    [
+     "Type de coupe",
+     "Ouverture linéaire contrôlée du sternum"
+    ],
+    [
+     "Entraînement",
+     "Unité de coupe à moteur électrique"
+    ],
+    [
+     "Bâti",
+     "Surfaces de contact en inox et carter de protection résistant"
+    ],
+    [
+     "Tête de coupe",
+     "Tête de scie guidée et équilibrée"
+    ],
+    [
+     "Prise et équilibre",
+     "Poignée ergonomique et centre de gravité maîtrisé"
+    ],
+    [
+     "Nettoyage",
+     "Surfaces et points d’entretien faciles d’accès"
+    ],
+    [
+     "Entretien",
+     "Accès pratique à la lame et aux pièces"
+    ],
+    [
+     "Intégration",
+     "Compatible avec la plateforme et la ligne d’habillage bovins"
+    ],
+    [
+     "Fabrication",
+     "Dimensions et configuration selon le projet"
+    ],
+    [
+     "Utilisation au poste",
+     "Coupe contrôlée, guidée par l’opérateur"
+    ],
+    [
+     "Secteur",
+     "Abattoirs et ateliers de viande"
+    ]
+   ],
+   "gallery": [
+    [
+     "kesim/ceka-mezbaha-karkas-bolme-testeresi.webp",
+     "Accord avec le poste de découpe"
+    ],
+    [
+     "galeri/buyukbas-isleme-hatti-detaylari.webp",
+     "Travail sur la chaîne"
+    ],
+    [
+     "galeri/buyukbas-isleme-platformu-uzaktan-gorunum.webp",
+     "Implantation de la zone de travail"
+    ],
+    [
+     "galeri/buyukbas-isleme-platformu.webp",
+     "Intégration à la plateforme"
+    ]
+   ],
+   "ctaH": "Demander un devis pour la scie à sternum",
+   "ctaP": "Contactez-nous pour les détails techniques, la compatibilité avec votre chaîne et les options de fabrication sur mesure."
+  }
+ }
+}

@@ -11,12 +11,12 @@
   var desktop = window.matchMedia("(min-width: 1200px)");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   var lang = (root.lang || "tr").slice(0, 2);
-  var LABEL = { tr: "Sayfanın başına dön", en: "Back to top", ru: "Наверх", ar: "العودة إلى الأعلى", bn: "উপরে ফিরে যান" }[lang] || "Back to top";
+  var LABEL = { tr: "Sayfanın başına dön", en: "Back to top", ru: "Наверх", ar: "العودة إلى الأعلى", bn: "উপরে ফিরে যান", fr: "Retour en haut", id: "Kembali ke atas" }[lang] || "Back to top";
 
   var SHOW_AT = 120;     // bu kadar aşağı inmeden header gizlenmez
   var DELTA = 6;         // yön değişimi için gereken en az kaydırma (px)
 
-  var header = null, anchorY = window.scrollY, headerHidden = false, ticking = false;
+  var header = null, anchorY = window.scrollY, ticking = false;
 
   var btn = document.createElement("button");
   btn.type = "button";
@@ -31,8 +31,7 @@
   });
 
   function setHeader(hide) {
-    if (!header || hide === headerHidden) return;
-    headerHidden = hide;
+    if (!header || hide === header.classList.contains("header-hidden")) return;
     header.classList.toggle("header-hidden", hide);
   }
 
@@ -40,6 +39,7 @@
     return !desktop.matches ||
       document.body.classList.contains("mobile-nav-active") ||
       root.classList.contains("wa-open") ||
+      !!header.querySelector(".lang-switch[open]") ||
       header.matches(":hover") ||
       header.contains(document.activeElement);
   }

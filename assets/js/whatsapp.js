@@ -1,4 +1,4 @@
-/* Ceka Mezbaha — WhatsApp teklif formu (5 dil). Footer.js tarafından yüklenir. */
+/* Ceka Mezbaha — WhatsApp teklif formu (7 dil). Footer.js tarafından yüklenir. */
 (function () {
   "use strict";
   if (window.__cekaWa) return;
@@ -6,7 +6,7 @@
 
   var PHONE = "905382374389";
   var htmlLang = (document.documentElement.lang || "tr").toLowerCase();
-  var LANG = htmlLang.indexOf("bn") === 0 ? "ben" : (["tr", "en", "ru", "ar"].indexOf(htmlLang.slice(0, 2)) > -1 ? htmlLang.slice(0, 2) : "tr");
+  var LANG = htmlLang.indexOf("bn") === 0 ? "ben" : (["tr", "en", "ru", "ar", "fr", "id"].indexOf(htmlLang.slice(0, 2)) > -1 ? htmlLang.slice(0, 2) : "tr");
 
   var T = {
     tr: {
@@ -48,6 +48,22 @@
       send: "হোয়াটসঅ্যাপে পাঠান", close: "বন্ধ করুন", required: "অনুগ্রহ করে প্রয়োজনীয় ঘরগুলো পূরণ করুন।", optional: "ঐচ্ছিক", call: "অথবা কল করুন:",
       topics: ["মূল্য প্রস্তাব", "পণ্যের তথ্য", "কসাইখানা স্থাপন", "কোরবানি জবাই স্থাপনা", "সার্ভিস ও খুচরা যন্ত্রাংশ", "অন্যান্য"],
       header: "হ্যালো Ceka Mezbaha, আমি আপনাদের ওয়েবসাইট থেকে লিখছি।", page: "পাতা"
+    },
+    fr: {
+      fab: "Devis par WhatsApp", title: "Demander un devis par WhatsApp", sub: "Remplissez le formulaire, votre message s’ouvre prêt à envoyer dans WhatsApp. Nous répondons en général le jour même.",
+      name: "Nom et prénom", company: "Société / organisme", country: "Pays / ville", phone: "Téléphone", topic: "Objet", product: "Produit / page concernée",
+      capacity: "Capacité journalière (facultatif)", capacityPh: "Ex. 50 bovins, 300 ovins", message: "Votre message", messagePh: "Décrivez brièvement votre projet…",
+      send: "Envoyer sur WhatsApp", close: "Fermer", required: "Veuillez remplir les champs obligatoires.", optional: "facultatif", call: "ou appelez :",
+      topics: ["Demande de prix", "Informations produit", "Création d’un abattoir", "Site d’abattage Aïd / Tabaski", "Service et pièces détachées", "Autre"],
+      header: "Bonjour Ceka Mezbaha, je vous écris depuis votre site web.", page: "Page"
+    },
+    id: {
+      fab: "Minta penawaran via WhatsApp", title: "Minta Penawaran via WhatsApp", sub: "Isi formulir, pesan Anda akan terbuka siap kirim di WhatsApp. Biasanya kami membalas di hari yang sama.",
+      name: "Nama lengkap", company: "Perusahaan / instansi", country: "Negara / kota", phone: "Telepon", topic: "Perihal", product: "Produk / halaman yang diminati",
+      capacity: "Kapasitas harian (opsional)", capacityPh: "Mis. 50 sapi, 300 kambing/domba", message: "Pesan Anda", messagePh: "Ceritakan singkat proyek Anda…",
+      send: "Kirim di WhatsApp", close: "Tutup", required: "Mohon isi kolom yang wajib.", optional: "opsional", call: "atau telepon:",
+      topics: ["Penawaran harga", "Informasi produk", "Pembangunan RPH", "Fasilitas pemotongan kurban", "Servis dan suku cadang", "Lainnya"],
+      header: "Halo Ceka Mezbaha, saya menulis dari situs web Anda.", page: "Halaman"
     }
   }[LANG];
 
@@ -81,6 +97,7 @@
         '<label class="wa-field"><span>' + T.capacity + '</span><input name="capacity" maxlength="80" placeholder="' + escAttr(T.capacityPh) + '"></label>' +
         '<label class="wa-field wa-wide"><span>' + T.product + '</span><input name="product" maxlength="120" value="' + escAttr(pageName) + '"></label>' +
         '<label class="wa-field wa-wide"><span>' + T.message + '</span><textarea name="message" rows="3" maxlength="800" placeholder="' + escAttr(T.messagePh) + '"></textarea></label>' +
+        '<label class="wa-check wa-wide" data-wa-cart hidden><input name="cart" type="checkbox" checked><span></span></label>' +
       "</div>" +
       '<p class="wa-error" role="alert" hidden>' + T.required + "</p>" +
       '<button type="submit" class="wa-send">' + ICON + "<span>" + T.send + "</span></button>" +
@@ -101,6 +118,10 @@
       var p = form.elements.product;
       if (p) p.value = String(topic).slice(0, 120);
     }
+    // Teklif listesinde ürün varsa mesaja ekleme seçeneği (cart.js)
+    var cartBox = form.querySelector("[data-wa-cart]"), cart = window.CEKA_CART, n = cart ? cart.count() : 0;
+    cartBox.hidden = !n;
+    if (n) cartBox.querySelector("span").textContent = window.CEKA.cart.cartCount.replace("{n}", n);
     panel.hidden = false; backdrop.hidden = false;
     fab.setAttribute("aria-expanded", "true");
     document.documentElement.classList.add("wa-open");
@@ -156,6 +177,10 @@
     add(T.product, f.product.value);
     add(T.capacity.replace(/\s*\(.*\)$/, ""), f.capacity.value);
     if (String(f.message.value).trim()) { lines.push(""); lines.push(String(f.message.value).trim()); }
+    if (window.CEKA_CART && window.CEKA_CART.count() && f.cart.checked) {
+      lines.push("", "*" + window.CEKA.cart.waList + ":*");
+      lines = lines.concat(window.CEKA_CART.lines());
+    }
     lines.push(""); lines.push(T.page + ": " + location.origin + location.pathname);
 
     var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n"));

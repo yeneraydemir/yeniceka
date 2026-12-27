@@ -1,0 +1,428 @@
+{
+ "cats": {
+  "buyukbas": {
+   "url": "/en/cattle-slaughter-equipment",
+   "title": "Cattle Slaughter Line Equipment & Conveyors | Ceka Abattoir",
+   "meta": "Cattle slaughter line equipment from Ceka: rotary slaughter box, bleeding rail, dehiding platforms, brisket saw, offal conveyors, lifting systems and hygiene.",
+   "h1": "Cattle Slaughter Lines<br> <span class=\"fy8k2p\">Built for Flow</span>",
+   "crumb": "Cattle Slaughter Equipment",
+   "lead": "Explore durable, hygiene-first equipment that keeps cattle slaughter fast, safe and efficient.",
+   "blocks": []
+  },
+  "kucukbas": {
+   "url": "/en/small-ruminant-slaughter-equipment",
+   "title": "Small Ruminant Slaughter Lines & Equipment | Ceka Abattoir",
+   "meta": "Small ruminant slaughter line equipment: restraint, conveyors, hygiene and automation for sheep/goat processing.",
+   "h1": "Small Ruminant Lines<br> <span class=\"fy8k2p\">Purpose-Built Equipment</span>",
+   "crumb": "Small Ruminant Equipment",
+   "lead": "Accelerate sheep and goat processing with restraint, conveyor and hygiene solutions designed for throughput and safety.",
+   "blocks": []
+  },
+  "hijyen": {
+   "url": "/en/sacrificial-slaughter-hygiene-equipment",
+   "title": "Eid Slaughter Hygiene and Sterilization Equipment | Ceka Mezbaha",
+   "meta": "Hygiene and sterilization equipment for Eid slaughter areas: handwashing, knife sterilization, foam cleaning and drainage.",
+   "h1": "Raise Your Hygiene<br> <span class=\"fy8k2p\">Standards</span>",
+   "crumb": "Eid Slaughter Hygiene Equipment",
+   "lead": "Strengthen safety in sacrificial slaughter areas with handwashing, knife sterilization and general disinfection solutions.",
+   "blocks": []
+  },
+  "parcalama": {
+   "url": "/en/sacrificial-slaughter-deboning-equipment",
+   "title": "Deboning &amp; Meat Processing Equipment | Ceka Mezbaha",
+   "meta": "Deboning tables, carcass saws, weighing and packaging equipment for slaughterhouses and Eid al-Adha slaughter facilities. Stainless, hygienic and durable.",
+   "h1": "Deboning and Packaging<br> <span class=\"fy8k2p\">Equipment</span>",
+   "crumb": "Eid Deboning Equipment",
+   "lead": "Explore our solutions that bring speed and hygiene to deboning, grading and packaging after slaughter.",
+   "blocks": []
+  },
+  "soguk": {
+   "url": "/en/cold-room-systems",
+   "title": "Abattoir Cold Room & Meat Rail Systems | Ceka Abattoir",
+   "meta": "Abattoir cold room systems from Ceka: carcass chilling rooms, cold room meat rails and twin-rail conveyors that keep the cold chain under control.",
+   "h1": "Cold Room and<br> <span class=\"fy8k2p\">Storage Systems</span>",
+   "crumb": "Cold Room and Storage Systems",
+   "lead": "Explore our abattoir cold room solutions: the cold room meat rail, twin-rail cold room conveyor and carcass chilling room.",
+   "blocks": [
+    [
+     "h2",
+     "An Orderly Cold Chain with Cold Room Systems"
+    ],
+    [
+     "p",
+     "When the rail line, chilling room and twin-rail conveyor of an abattoir cold room are planned together, product flow becomes more controlled, hygienic and traceable. The right storage layout protects carcass quality during holding and dispatch."
+    ],
+    [
+     "h3",
+     "Why Are the Chilling Room and Rail Planned Together?"
+    ],
+    [
+     "p",
+     "The chilling room provides controlled storage, while the rail and cold room conveyor keep suspended products moving in good order. This reduces operator movement, supports product safety and makes the flow inside the cold store more efficient."
+    ]
+   ]
+  }
+ },
+ "machines": {
+  "dairesel-kesim-makinesi": {
+   "url": "/en/rotary-restraining-box",
+   "title": "Rotary Restraining Box for Halal Cattle Slaughter | Ceka",
+   "meta": "Rotary restraining box (rotary slaughter box) for controlled restraint and hygienic cattle slaughter. Hydraulic or pneumatic, grade 304 stainless steel body.",
+   "eyebrow": "Cattle Slaughter Line",
+   "h1": "Rotary Restraining Box (Rotary Slaughter Box)",
+   "paras": [
+    "The rotary restraining box holds cattle securely and helps the slaughterman to make a controlled cut. It reduces struggling during slaughter and supports operator safety and hygiene standards.",
+    "Also known as a rotary slaughter box, rotating slaughter box or revolving restraining pen, this machine restrains the animal and then turns it under control, together with the body of the box, into the slaughter position. It brings order to the line in plants that need a cattle restraining box, and it can be made to dimensions that suit your facility.",
+    "The drive can be designed as hydraulic or pneumatic as required. Grade 304 stainless steel and hot-dip galvanised body options are offered for long service life and easy cleaning.",
+    "Balanced clamping and controlled movement, in a structure compatible with halal slaughter, give the line an orderly flow. Dimensions and accessories can be matched to your layout. For the rest of the line, see our <a href=\"/en/cattle-slaughter-equipment\">cattle slaughter equipment</a> page."
+   ],
+   "specs": [
+    [
+     "Product",
+     "Rotary Restraining Box (Rotary Slaughter Box)"
+    ],
+    [
+     "Application",
+     "Cattle slaughter"
+    ],
+    [
+     "Drive System",
+     "Hydraulic or pneumatic (option)"
+    ],
+    [
+     "Body Material",
+     "Grade 304 stainless or hot-dip galvanised (option)"
+    ],
+    [
+     "Motor Power",
+     "4 kW / 5.2 hp"
+    ],
+    [
+     "Pressure",
+     "6 bar"
+    ],
+    [
+     "Length",
+     "2000 mm"
+    ],
+    [
+     "Width",
+     "2600 mm"
+    ],
+    [
+     "Height",
+     "2500 mm"
+    ],
+    [
+     "Weight",
+     "3000 kg"
+    ],
+    [
+     "Halal Slaughter Compatibility",
+     "Compatible"
+    ],
+    [
+     "Accessories",
+     "Pneumatic piston, gear motor, control panel"
+    ],
+    [
+     "Restraint",
+     "Clamping system that reduces struggling during slaughter"
+    ],
+    [
+     "Integration",
+     "Dimensions and layout to suit the slaughter line"
+    ]
+   ],
+   "gallery": [
+    [
+     "galeri/buyukbas-mezbaha-devirmeli-sabitleme-makinesi-kumanda-paneli.webp",
+     "Control Panel"
+    ],
+    [
+     "galeri/hidrolik-guc-unitesi-mezbaha-sistemleri-uretim.webp",
+     "Hydraulic Power Unit"
+    ],
+    [
+     "galeri/ceka-mezbaha-sistemleri-uretim-atolyesi-ic-mekan.webp",
+     "Production Workshop"
+    ],
+    [
+     "galeri/buyukbas-devirmeli-sabitleme-makinesi-uretim-hatti-yakin.webp",
+     "Rotary Box Detail"
+    ]
+   ],
+   "ctaH": "Get Detailed Information and a Quote",
+   "ctaP": "Contact us for technical details and a project-specific quote for the rotary restraining box."
+  },
+  "koyun-sabitleme-kaldirma": {
+   "url": "/en/sheep-restraining-and-lifting-machine",
+   "title": "Sheep Restraining and Lifting Machine | Ceka Abattoir",
+   "meta": "Sheep restraining and lifting machine that holds the animal securely for slaughter, then lifts the carcass onto the rail line. Hygienic, stainless, ergonomic.",
+   "eyebrow": "Small Ruminant Slaughter Line",
+   "h1": "Sheep Restraining and Lifting Machine",
+   "paras": [
+    "The sheep restraining and lifting machine holds the animal securely before slaughter and, after slaughter, lifts the carcass in a controlled way and transfers it onto the rail line. By combining restraint and lifting in a single unit, it saves floor space and labour.",
+    "Its restraint design reduces struggling, improving operator safety and creating an orderly flow suited to halal and sacrificial (Qurbani) slaughter. It balances line pace, especially in facilities that run at full capacity during Eid al-Adha.",
+    "The drive can be designed as hydraulic or pneumatic. AISI 304 stainless steel or hot-dip galvanised body options provide a durable, easy-to-clean structure.",
+    "Related products: <a href=\"/en/small-ruminant-lifting-machine\">Small Ruminant Lifting Machine</a> and <a href=\"/en/small-ruminant-lifting-elevator\">Small Ruminant Lifting Elevator</a>. For all small ruminant equipment, see our <a href=\"/en/small-ruminant-slaughter-equipment\">small ruminant slaughter equipment</a> page."
+   ],
+   "specs": [
+    [
+     "Product",
+     "Sheep Restraining and Lifting Machine"
+    ],
+    [
+     "Application",
+     "Sheep, lamb and goat slaughter"
+    ],
+    [
+     "Function",
+     "Restraint before slaughter and lifting after slaughter"
+    ],
+    [
+     "Drive System",
+     "Hydraulic or pneumatic (option)"
+    ],
+    [
+     "Body Material",
+     "AISI 304 stainless or hot-dip galvanised (option)"
+    ],
+    [
+     "Integration",
+     "Layout compatible with bleeding rail and small ruminant processing line"
+    ],
+    [
+     "Halal Slaughter Compatibility",
+     "Compatible"
+    ]
+   ],
+   "gallery": [
+    [
+     "kucukbas/koyun-sabitleme.webp",
+     "Sheep Restraining Unit"
+    ],
+    [
+     "kucukbas/kucukbas-sabiltleme-elvatoru.webp",
+     "Restraining Elevator"
+    ],
+    [
+     "kucukbas/kucukbas-sabiltleme-elvatoru-2.webp",
+     "Elevator Detail"
+    ],
+    [
+     "galeri/kucukbas-sabitleme-unitesi-kaldirma-elevatoru.webp",
+     "Restraint and Lifting"
+    ]
+   ],
+   "ctaH": "Get Detailed Information and a Quote",
+   "ctaP": "Contact us for technical details and a project-specific quote for the Sheep Restraining and Lifting Machine."
+  },
+  "kucukbas-kaldirma-elevatoru": {
+   "url": "/en/small-ruminant-lifting-elevator",
+   "title": "Small Ruminant Lifting Elevator | Ceka Abattoir",
+   "meta": "Small ruminant lifting elevator that safely raises sheep and goat carcasses to working height and onto the rail system. Hydraulic/pneumatic, stainless body.",
+   "eyebrow": "Small Ruminant Slaughter Line",
+   "h1": "Small Ruminant Lifting Elevator",
+   "paras": [
+    "The small ruminant lifting elevator safely raises sheep and goat carcasses to working height and transfers them onto the rail system. Its controlled vertical movement lets the carcass be taken onto the line without jolting.",
+    "Placed at the exit of the restraining unit or at the start of the bleeding line, the elevator keeps the small ruminant flow uninterrupted. Operators no longer need to bend and lift, creating an ergonomic and safe working environment.",
+    "The drive can be designed as hydraulic or pneumatic as required. AISI 304 stainless steel or hot-dip galvanised body options offer long service life and easy cleaning.",
+    "Related products: <a href=\"/en/small-ruminant-lifting-machine\">Small Ruminant Lifting Machine</a> and <a href=\"/en/sheep-restraining-and-lifting-machine\">Sheep Restraining and Lifting Machine</a>. For all small ruminant equipment, see our <a href=\"/en/small-ruminant-slaughter-equipment\">small ruminant slaughter equipment</a> page."
+   ],
+   "specs": [
+    [
+     "Product",
+     "Small Ruminant Lifting Elevator"
+    ],
+    [
+     "Application",
+     "Sheep, lamb and goat slaughter"
+    ],
+    [
+     "Drive System",
+     "Hydraulic or pneumatic (option)"
+    ],
+    [
+     "Body Material",
+     "AISI 304 stainless or hot-dip galvanised (option)"
+    ],
+    [
+     "Integration",
+     "Compatible with restraining unit and rail system"
+    ],
+    [
+     "Halal Slaughter Compatibility",
+     "Compatible"
+    ]
+   ],
+   "gallery": [
+    [
+     "galeri/kucukbas-sabitleme-unitesi-kaldirma-elevatoru.webp",
+     "Restraining Unit and Elevator"
+    ],
+    [
+     "koyun-sabitleme-elevaotru-bangledesh.webp",
+     "Site Installation"
+    ],
+    [
+     "koyun-sabitleme-elevaotru-bangledesh-2.webp",
+     "Elevator Detail"
+    ],
+    [
+     "kucukbas-kaldirm-makinesi-ceka.webp",
+     "Lifting Machine"
+    ]
+   ],
+   "ctaH": "Get Detailed Information and a Quote",
+   "ctaP": "Contact us for technical details and a project-specific quote for the Small Ruminant Lifting Elevator."
+  },
+  "kucukbas-kaldirma-makinesi": {
+   "url": "/en/small-ruminant-lifting-machine",
+   "title": "Small Ruminant Lifting Machine | Ceka Abattoir",
+   "meta": "Small ruminant lifting machine that lifts sheep and goat carcasses onto the rail line after slaughter. Stainless body, ergonomic and hygienic operation.",
+   "eyebrow": "Small Ruminant Slaughter Line",
+   "h1": "Small Ruminant Lifting Machine",
+   "paras": [
+    "The small ruminant lifting machine picks up sheep and goat carcasses from the floor after slaughter and transfers them onto the rail line in a controlled way. It removes manual lifting from the operator, improves workplace safety and keeps the line pace steady.",
+    "Also known as a sheep lifting unit, this equipment makes the transition to the bleeding and skinning stations orderly. It can be adapted to different line layouts, from small sacrificial slaughter areas to high-capacity small ruminant abattoirs.",
+    "The body can be manufactured in AISI 304 stainless steel or hot-dip galvanised steel. Easy-to-clean surfaces and an enclosed mechanism support hygiene standards.",
+    "Related products: <a href=\"/en/small-ruminant-lifting-elevator\">Small Ruminant Lifting Elevator</a> and <a href=\"/en/sheep-restraining-and-lifting-machine\">Sheep Restraining and Lifting Machine</a>. For all small ruminant equipment, see our <a href=\"/en/small-ruminant-slaughter-equipment\">small ruminant slaughter equipment</a> page."
+   ],
+   "specs": [
+    [
+     "Product",
+     "Small Ruminant Lifting Machine"
+    ],
+    [
+     "Application",
+     "Sheep, lamb and goat slaughter"
+    ],
+    [
+     "Function",
+     "Lifting the carcass onto the rail line after slaughter"
+    ],
+    [
+     "Body Material",
+     "AISI 304 stainless or hot-dip galvanised (option)"
+    ],
+    [
+     "Integration",
+     "Layout compatible with bleeding rail and small ruminant processing line"
+    ],
+    [
+     "Halal Slaughter Compatibility",
+     "Compatible"
+    ]
+   ],
+   "gallery": [
+    [
+     "kucukbas-kaldirm-makinesi-ceka-2.webp",
+     "Lifting Mechanism"
+    ],
+    [
+     "kucukbas/koyun-kaldirma.webp",
+     "Sheep Lifting Unit"
+    ],
+    [
+     "kucukbas/kucukbas-kaldirma-elevator.webp",
+     "Lifting Elevator"
+    ],
+    [
+     "galeri/kucukbas-otomatik-isleme-hatti.webp",
+     "Small Ruminant Processing Line"
+    ]
+   ],
+   "ctaH": "Get Detailed Information and a Quote",
+   "ctaP": "Contact us for technical details and a project-specific quote for the Small Ruminant Lifting Machine."
+  },
+  "dos-acma-testeresi": {
+   "url": "/en/brisket-opening-saw",
+   "title": "Brisket Opening Saw | Cattle Chest Opening Machine | Ceka",
+   "meta": "Brisket opening saw and chest opening machine solutions for cattle slaughter lines. Get controlled sternum opening, balanced cutting and easy cleaning.",
+   "eyebrow": "Deboning and Cutting Equipment",
+   "h1": "Brisket Opening Saw",
+   "paras": [
+    "A brisket opening saw is a dedicated cutting unit used for controlled sternum opening on cattle slaughter lines. It helps create a more stable cut path, improves operator guidance and prepares the carcass for the next processing stages with a cleaner workflow.",
+    "Also known as a brisket opening machine, this solution relies on a balanced cutting head, rigid handling geometry and controlled feed behavior to make chest opening more stable. The housing, guards and operator grip points are designed for safe use in wet and intensive production areas.",
+    "The motor-driven cutting assembly is arranged inside a compact body to keep vibration under control during operation. Handle layout, grip balance and guiding points help the operator follow the cutting line more precisely without sacrificing speed or repeatability.",
+    "Stainless contact surfaces, open-to-clean joints and service-friendly access points simplify maintenance. The brisket opening saw can be engineered to match deboning platforms, overhead rail layouts and cattle processing stations according to the project flow.",
+    "In a complete cattle line, this product is best evaluated together with <a href=\"/en/cattle-slaughter-equipment\">cattle slaughter equipment</a> and <a href=\"/en/sacrificial-slaughter-deboning-equipment\">deboning equipment</a> to build a better-matched and more productive station."
+   ],
+   "specs": [
+    [
+     "Product",
+     "Brisket Opening Saw"
+    ],
+    [
+     "Application",
+     "Cattle chest opening and deboning line"
+    ],
+    [
+     "Cutting Type",
+     "Controlled linear chest opening"
+    ],
+    [
+     "Drive System",
+     "Electric motor driven cutting unit"
+    ],
+    [
+     "Body Structure",
+     "Stainless contact surfaces and durable protective housing"
+    ],
+    [
+     "Cutting Head",
+     "Guided and balanced saw head"
+    ],
+    [
+     "Handling and Balance",
+     "Ergonomic grip and controlled center of gravity"
+    ],
+    [
+     "Cleaning",
+     "Accessible surfaces and wash-down friendly service points"
+    ],
+    [
+     "Maintenance",
+     "Practical access to blade and service components"
+    ],
+    [
+     "Line Compatibility",
+     "Compatible with deboning platforms and cattle processing lines"
+    ],
+    [
+     "Production Basis",
+     "Project-based sizing and configuration"
+    ],
+    [
+     "Operation",
+     "Operator-guided controlled cutting"
+    ],
+    [
+     "Industrial Use",
+     "Slaughterhouse and meat processing facilities"
+    ]
+   ],
+   "gallery": [
+    [
+     "kesim/ceka-mezbaha-karkas-bolme-testeresi.webp",
+     "Deboning Station Compatibility"
+    ],
+    [
+     "galeri/buyukbas-isleme-hatti-detaylari.webp",
+     "In-Line Workflow"
+    ],
+    [
+     "galeri/buyukbas-isleme-platformu-uzaktan-gorunum.webp",
+     "Operator Area Layout"
+    ],
+    [
+     "galeri/buyukbas-isleme-platformu.webp",
+     "Platform Integration"
+    ]
+   ],
+   "ctaH": "Request a Quote for a Brisket Opening Saw",
+   "ctaP": "Contact us for technical details, line compatibility and project-specific manufacturing options for brisket opening saw systems."
+  }
+ }
+}

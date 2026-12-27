@@ -1,0 +1,247 @@
+{
+ "article_equipment": {
+  "tr": "/mezbaha-ekipmanlari-listesi",
+  "en": "/en/slaughterhouse-equipment-list",
+  "ru": "/ru/oborudovanie-dlya-boyni",
+  "ar": "/ar/slaughterhouse-equipment-list",
+  "ben": "/ben/slaughterhouse-equipment-list"
+ },
+ "article_cost": {
+  "tr": "/mezbaha-kurulum-maliyeti",
+  "en": "/en/slaughterhouse-cost",
+  "ru": "/ru/stoimost-stroitelstva-boyni",
+  "ar": "/ar/slaughterhouse-cost",
+  "ben": "/ben/slaughterhouse-cost"
+ },
+ "article_approval": {
+  "tr": "/kesimhane-onay-belgesi",
+  "en": "/en/slaughterhouse-license-and-approval",
+  "ru": "/ru/razreshenie-na-boynyu",
+  "ar": "/ar/slaughterhouse-license-and-approval",
+  "ben": "/ben/slaughterhouse-license-and-approval"
+ },
+ "article_mobile": {
+  "tr": "/mobil-mezbaha",
+  "en": "/en/mobile-modular-slaughterhouse",
+  "ru": "/ru/mobilnaya-modulnaya-boynya",
+  "ar": "/ar/mobile-modular-slaughterhouse",
+  "ben": "/ben/mobile-modular-slaughterhouse"
+ },
+ "article_supplier": {
+  "tr": "/mezbaha-ekipmani-firmasi-nasil-secilir",
+  "en": "/en/how-to-choose-a-slaughterhouse-equipment-supplier",
+  "ru": "/ru/kak-vybrat-postavshchika-oborudovaniya-dlya-boyni",
+  "ar": "/ar/how-to-choose-a-slaughterhouse-equipment-supplier",
+  "ben": "/ben/how-to-choose-a-slaughterhouse-equipment-supplier"
+ },
+ "article_setup": {
+  "tr": "/mezbaha-nasil-kurulur",
+  "en": "/en/how-to-set-up-a-slaughterhouse",
+  "ru": "/ru/kak-otkryt-boynyu",
+  "ar": "/ar/how-to-build-a-slaughterhouse",
+  "ben": "/ben/how-to-set-up-a-slaughterhouse"
+ },
+ "article_eid_checklist": {
+  "tr": "/kurban-kesim-alani-nasil-hazirlanir",
+  "en": "/en/eid-al-adha-slaughter-area-checklist",
+  "ru": "/ru/podgotovka-ploshchadki-dlya-kurban-bayrama",
+  "ar": "/ar/eid-al-adha-slaughter-area-checklist",
+  "ben": "/ben/eid-al-adha-slaughter-area-checklist"
+ },
+ "article_halal": {
+  "tr": "/helal-kesim-nedir",
+  "en": "/en/what-is-halal-slaughter",
+  "ru": "/ru/chto-takoe-khalyalnyy-uboy",
+  "ar": "/ar/what-is-halal-slaughter",
+  "ben": "/ben/what-is-halal-slaughter"
+ },
+ "home": {
+  "tr": "/",
+  "en": "/en/",
+  "ru": "/ru/",
+  "ar": "/ar/",
+  "ben": "/ben/",
+  "fr": "/fr/",
+  "id": "/id/"
+ },
+ "about": {
+  "tr": "/hakkimizda",
+  "en": "/en/about-us",
+  "ru": "/ru/o-nas",
+  "ar": "/ar/about-us",
+  "ben": "/ben/about-us",
+  "fr": "/fr/a-propos",
+  "id": "/id/tentang-kami"
+ },
+ "gallery": {
+  "tr": "/galeri",
+  "en": "/en/gallery",
+  "ru": "/ru/galereya",
+  "ar": "/ar/gallery",
+  "ben": "/ben/gallery",
+  "fr": "/fr/galerie",
+  "id": "/id/galeri"
+ },
+ "blog": {
+  "tr": "/blog",
+  "en": "/en/blog",
+  "ru": "/ru/blog",
+  "ar": "/ar/blog",
+  "ben": "/ben/blog",
+  "fr": "/fr/blog",
+  "id": "/id/blog"
+ },
+ "contact": {
+  "tr": "/iletisim",
+  "en": "/en/contact",
+  "ru": "/ru/kontakty",
+  "ar": "/ar/contact",
+  "ben": "/ben/contact",
+  "fr": "/fr/contact",
+  "id": "/id/kontak"
+ },
+ "refs": {
+  "tr": "/referanslar",
+  "en": "/en/references",
+  "ru": "/ru/referensy",
+  "ar": "/ar/references",
+  "ben": "/ben/references",
+  "fr": "/fr/references",
+  "id": "/id/referensi"
+ },
+ "products": {
+  "tr": "/kurban-kesim-urunleri",
+  "en": "/en/sacrificial-slaughter-products",
+  "ru": "/ru/produkty-dlya-zaboya",
+  "ar": "/ar/slaughter-products",
+  "ben": "/ben/slaughter-products",
+  "fr": "/fr/equipements-abattoir",
+  "id": "/id/peralatan-rph"
+ },
+ "buyukbas": {
+  "tr": "/buyukbas-kesim-ekipmanlari",
+  "en": "/en/cattle-slaughter-equipment",
+  "ru": "/ru/oborudovanie-dlya-zaboya-krs",
+  "ar": "/ar/cattle-slaughter-equipment",
+  "ben": "/ben/cattle-slaughter-equipment"
+ },
+ "kucukbas": {
+  "tr": "/kucukbas-kesim-ekipmanlari",
+  "en": "/en/small-ruminant-slaughter-equipment",
+  "ru": "/ru/oborudovanie-dlya-zaboya-mrs",
+  "ar": "/ar/small-ruminant-slaughter-equipment",
+  "ben": "/ben/small-ruminant-slaughter-equipment"
+ },
+ "hijyen": {
+  "tr": "/kurban-kesim-hijyen-ekipmanlari",
+  "en": "/en/sacrificial-slaughter-hygiene-equipment",
+  "ru": "/ru/gigiyenicheskoe-oborudovanie",
+  "ar": "/ar/hygiene-equipment",
+  "ben": "/ben/hygiene-equipment"
+ },
+ "parcalama": {
+  "tr": "/kurban-kesim-parcalama-ekipmanlari",
+  "en": "/en/sacrificial-slaughter-deboning-equipment",
+  "ru": "/ru/obvalka-i-upakovka",
+  "ar": "/ar/deboning-packaging",
+  "ben": "/ben/deboning-packaging"
+ },
+ "dos-acma-testeresi": {
+  "tr": "/dos-acma-testeresi",
+  "en": "/en/brisket-opening-saw",
+  "ru": "/ru/pila-dlya-vskrytiya-grudiny",
+  "ar": "/ar/minshar-fath-al-sadr",
+  "ben": "/ben/buk-kholar-korat"
+ },
+ "article_systems": {
+  "tr": "/mezbaha-sistemleri-nedir",
+  "en": "/en/what-are-slaughterhouse-systems",
+  "ar": "/ar/slaughterhouse-systems",
+  "ben": "/ben/slaughterhouse-systems",
+  "fr": "/fr/systemes-d-abattoir",
+  "id": "/id/sistem-rph"
+ },
+ "article_flow": {
+  "tr": "/kurban-kesim-hat-akis-plani",
+  "en": "/en/sacrificial-slaughter-line-flow-plan",
+  "ar": "/ar/slaughter-line-flow-plan",
+  "ben": "/ben/slaughter-line-flow-plan"
+ },
+ "article_hygiene": {
+  "tr": "/kurban-doneminde-hijyen-bariyerleri",
+  "en": "/en/eid-slaughter-hygiene-barriers",
+  "ar": "/ar/eid-slaughter-hygiene-barriers",
+  "ben": "/ben/eid-slaughter-hygiene-barriers"
+ },
+ "facility_small": {
+  "tr": "/kucuk-olcekli-mezbaha-tesisi",
+  "en": "/en/small-scale-slaughterhouse-facility",
+  "ar": "/ar/small-scale-slaughterhouse-facility",
+  "ben": "/ben/small-scale-slaughterhouse-facility",
+  "fr": "/fr/petit-abattoir",
+  "id": "/id/rph-skala-kecil"
+ },
+ "soguk": {
+  "tr": "/soguk-oda-mezbaha",
+  "ar": "/ar/cold-room-slaughterhouse",
+  "ben": "/ben/cold-room-slaughterhouse"
+ },
+ "dairesel-kesim-makinesi": {
+  "tr": "/dairesel-kesim-makinesi",
+  "ar": "/ar/circular-slaughter-machine",
+  "ben": "/ben/circular-slaughter-machine"
+ },
+ "facility_sacrificial": {
+  "tr": "/kurban-kesim-tesisleri",
+  "ar": "/ar/sacrificial-slaughter-facilities",
+  "ben": "/ben/sacrificial-slaughter-facilities"
+ },
+ "kucukbas-kaldirma-makinesi": {
+  "tr": "/kucukbas-kaldirma-makinesi",
+  "en": "/en/small-ruminant-lifting-machine",
+  "ru": "/ru/mashina-dlya-podema-mrs",
+  "ar": "/ar/small-ruminant-lifting-machine",
+  "ben": "/ben/small-ruminant-lifting-machine"
+ },
+ "kucukbas-kaldirma-elevatoru": {
+  "tr": "/kucukbas-kaldirma-elevatoru",
+  "en": "/en/small-ruminant-lifting-elevator",
+  "ru": "/ru/elevator-dlya-podema-mrs",
+  "ar": "/ar/small-ruminant-lifting-elevator",
+  "ben": "/ben/small-ruminant-lifting-elevator"
+ },
+ "koyun-sabitleme-kaldirma": {
+  "tr": "/koyun-sabitleme-ve-kaldirma-makinasi",
+  "en": "/en/sheep-restraining-and-lifting-machine",
+  "ru": "/ru/mashina-fiksacii-i-podema-ovec",
+  "ar": "/ar/sheep-restraining-and-lifting-machine",
+  "ben": "/ben/sheep-restraining-and-lifting-machine"
+ },
+ "facility_industrial": {
+  "tr": "/endustriyel-mezbaha-tesisi-kurulumu",
+  "en": "/en/industrial-slaughterhouse-facility",
+  "ru": "/ru/promyshlennaya-boynya",
+  "ar": "/ar/industrial-slaughterhouse-facility",
+  "ben": "/ben/industrial-slaughterhouse-facility",
+  "fr": "/fr/abattoir-industriel",
+  "id": "/id/rph-industri"
+ },
+ "cart": {
+  "tr": "/teklif-listesi",
+  "en": "/en/quote-list",
+  "ru": "/ru/zapros-tseny",
+  "ar": "/ar/quote-list",
+  "ben": "/ben/quote-list",
+  "fr": "/fr/liste-de-devis",
+  "id": "/id/daftar-penawaran"
+ },
+ "privacy": {
+  "tr": "/gizlilik",
+  "en": "/en/privacy",
+  "ru": "/ru/konfidentsialnost",
+  "ar": "/ar/privacy",
+  "ben": "/ben/privacy",
+  "fr": "/fr/confidentialite",
+  "id": "/id/privasi"
+ }
+}

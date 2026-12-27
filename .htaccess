@@ -25,6 +25,11 @@ RewriteRule ^ https://cekamezbaha.com%{REQUEST_URI} [R=301,L,NE]
 # ---------------------------------------------------------------
 RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
 RewriteRule ^(README\.md|.*\.(?:py|sh|log|bak|orig|psd|fig))$ - [R=404,L]
+RewriteRule ^_src(/|$) - [R=404,L]
+# Teklif formu: api/ klasöründe yalnızca teklif.php dışarıdan çağrılabilir
+# (config.php, config.sample.php ve urunler.json yalnızca sunucu tarafında okunur)
+RewriteRule ^api/(?!teklif\.php$) - [R=404,L]
+RewriteRule ^api/teklif\.php$ - [L]
 # The error page itself must not be reachable as a normal 200 page
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteRule ^404(?:\.html)?$ - [R=404,L]
@@ -61,7 +66,16 @@ RewriteRule ^ben/জবাই-লাইন-ফ্লো-প্ল্যান(?:
 RewriteRule ^ben/কোরবানির-হাইজিন-ব্যারিয়ার(?:\.html)?/?$ /ben/eid-slaughter-hygiene-barriers [R=301,L]
 
 # Language folders without trailing slash: /en -> /en/
-RewriteRule ^(en|ru|ar|ben)$ /$1/ [R=301,L]
+RewriteRule ^(en|ru|ar|ben|fr|id)$ /$1/ [R=301,L]
+
+# Ürün klasörlerinin kökü -> ürün dizini sayfası
+RewriteRule ^urunler/?$ /kurban-kesim-urunleri [R=301,L]
+RewriteRule ^en/products/?$ /en/sacrificial-slaughter-products [R=301,L]
+RewriteRule ^ru/produkty/?$ /ru/produkty-dlya-zaboya [R=301,L]
+RewriteRule ^ar/products/?$ /ar/slaughter-products [R=301,L]
+RewriteRule ^ben/products/?$ /ben/slaughter-products [R=301,L]
+RewriteRule ^fr/produits/?$ /fr/equipements-abattoir [R=301,L]
+RewriteRule ^id/produk/?$ /id/peralatan-rph [R=301,L]
 
 # ---------------------------------------------------------------
 # 4) URL normalisation (one URL per page)
@@ -72,7 +86,7 @@ RewriteRule ^ %1/%2 [R=301,L,NE]
 
 # /index, /index.html, /en/index.html -> folder root
 RewriteRule ^index(?:\.html?)?$ / [R=301,L]
-RewriteRule ^(en|ru|ar|ben)/index(?:\.html?)?$ /$1/ [R=301,L]
+RewriteRule ^(en|ru|ar|ben|fr|id)/index(?:\.html?)?$ /$1/ [R=301,L]
 
 # Strip .html (and malformed .html/) -> extensionless URL
 RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html/*(?:[\s?]) [NC]

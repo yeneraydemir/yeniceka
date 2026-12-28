@@ -46,5 +46,6 @@ exports.PDF={
 title:row('Katalog ve teknik doküman','Catalogue and technical document','Каталог и техническая документация','الكتالوج والوثيقة الفنية','ক্যাটালগ ও কারিগরি নথি','Catalogue et fiche technique','Katalog dan dokumen teknis'),
 general:row('Genel ürün kataloğu','General product catalogue','Общий каталог продукции','الكتالوج العام للمنتجات','সাধারণ পণ্য ক্যাটালগ','Catalogue général des produits','Katalog umum produk'),
 download:row('PDF indir','Download PDF','Скачать PDF','تحميل PDF','PDF ডাউনলোড করুন','Télécharger le PDF','Unduh PDF'),
-none:row('Dokümanı size e-posta veya WhatsApp ile gönderelim.','We can send you the document by email or WhatsApp.','Мы отправим вам документ по электронной почте или в WhatsApp.','يمكننا إرسال الوثيقة إليكم بالبريد الإلكتروني أو عبر واتساب.','নথিটি আমরা আপনাকে ইমেইল বা হোয়াটসঅ্যাপে পাঠাতে পারি।','Nous pouvons vous envoyer le document par e-mail ou WhatsApp.','Kami dapat mengirimkan dokumennya lewat email atau WhatsApp.'),
-ask:row('Doküman isteyin','Request the document','Запросить документ','اطلب الوثيقة','নথি চেয়ে নিন','Demander le document','Minta dokumen')};
+failTitle:row('Şu anda indirilemiyor','Not available right now','Сейчас скачать нельзя','التحميل غير متاح حاليًا','এখন ডাউনলোড করা যাচ্ছে না','Indisponible pour le moment','Belum bisa diunduh saat ini'),
+failText:row('Lütfen daha sonra tekrar deneyin.','Please try again later.','Пожалуйста, попробуйте позже.','يرجى المحاولة لاحقًا.','অনুগ্রহ করে পরে আবার চেষ্টা করুন।','Veuillez réessayer plus tard.','Silakan coba lagi nanti.'),
+ok:row('Tamam','OK','Понятно','حسنًا','ঠিক আছে','OK','Oke')};

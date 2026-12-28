@@ -19,8 +19,8 @@ Statik site (7 dil: tr, en, ru, ar, ben, fr, id) ve teklif formu için tek bir P
 
 PDF'i `assets/pdf/<dil>/` klasörüne, `_src/PDF-LISTESI.md` içindeki adla koyun (ör. `assets/pdf/tr/klasik-kesim-hucresi.pdf`,
 İngilizcesi `assets/pdf/en/klasik-kesim-hucresi.pdf`). Sonra `node _src/build.js` çalıştırın. Derleme yapamıyorsanız dosyayı
-sunucuya yüklemeniz yeterlidir; sayfa açıldığında kendiliğinden bulunur. Kendi dilinde PDF yoksa İngilizce, o da yoksa Türkçe
-dosya gösterilir. Hiç PDF yokken ziyaretçi "Doküman isteyin" düğmesini görür.
+sunucuya yüklemeniz yeterlidir; düğmeye basılınca kendiliğinden bulunur. Kendi dilinde PDF yoksa İngilizce, o da yoksa
+Türkçe dosya iner. Hiç PDF yoksa veya dosya boşsa "Şu anda indirilemiyor" penceresi açılır.
 
 ## Teklif formunu açmak (sunucuda bir kez)
 

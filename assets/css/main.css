@@ -3267,8 +3267,6 @@ body .pdf-card .pdf-txt h2 { margin: 0 0 4px; font: 800 1.2rem/1.25 var(--headin
 .pdf-card .hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 22px; border: 1.5px solid transparent; border-radius: 999px; background: none; font: 700 .97rem/1.2 var(--default-font); cursor: pointer; transition: background-color .2s, color .2s; }
 .pdf-card .hm-btn-red { background: var(--accent-color); color: #fff; }
 .pdf-card .hm-btn-red:hover { background: #8c0d18; color: #fff; }
-.pdf-card .hm-btn-ghost { border-color: #c5cedb; color: var(--ink); }
-.pdf-card .hm-btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .t4n7q9 + .pdf-card { margin-top: 18px; }
 .pr .pdf-sec { padding-block: 22px 0; }
 .pdf-sec-page { padding: 40px 0; }
@@ -3279,3 +3277,11 @@ body .pdf-card .pdf-txt h2 { margin: 0 0 4px; font: 800 1.2rem/1.25 var(--headin
     .pdf-txt { flex-basis: 160px; }
     .pdf-act, .pdf-card .hm-btn { width: 100%; }
 }
+.pdf-card .hm-btn:disabled { opacity: .7; cursor: progress; }
+.pdf-dialog { width: min(420px, calc(100vw - 32px)); padding: 36px 30px 30px; border: 0; border-radius: 40px; background: #fff; color: var(--ink); text-align: center; box-shadow: 0 30px 80px rgba(5, 8, 22, .4); }
+.pdf-dialog::backdrop { background: rgba(11, 16, 32, .6); }
+body .pdf-dialog h2 { margin: 0 0 10px; font: 800 1.45rem/1.2 var(--heading-font); letter-spacing: -.02em; color: var(--ink); }
+.pdf-dialog p { margin: 0 0 24px; line-height: 1.6; color: var(--text-muted); }
+.pdf-dialog button { min-height: 50px; padding: 12px 40px; border: 0; border-radius: 999px; background: var(--accent-color); color: #fff; font: 700 1rem/1.2 var(--default-font); cursor: pointer; }
+.pdf-dialog button:hover { background: #8c0d18; }
+.pdf-dialog button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }

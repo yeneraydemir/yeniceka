@@ -60,26 +60,47 @@
     main.srcset = t.srcset; main.src = t.src;
     b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   });
-  // PDF kartları: site yeniden derlenmeden sunucuya yüklenen dosyayı bulur (assets/pdf/<dil>/<ad>.pdf)
-  const findPdf = async (card) => {
-    const url = C.root + card.dataset.pdf;
-    try {
-      const r = await fetch(url, { method: "HEAD" });
-      if (!r.ok || !/pdf/.test(r.headers.get("content-type") || "")) return;
-      const size = Number(r.headers.get("content-length")), a = document.createElement("a");
-      a.className = "hm-btn hm-btn-red"; a.href = url; a.download = ""; a.target = "_blank"; a.rel = "noopener"; a.textContent = card.dataset.pdfLabel;
-      card.querySelector(".pdf-act").replaceChildren(a);
-      const m = document.createElement("span");
-      m.dir = "ltr";
-      m.textContent = `PDF · \u2068${card.dataset.pdfLang}\u2069${size ? ` · ${size < 1e6 ? Math.max(1, Math.round(size / 1e3)) + " KB" : (size / 1e6).toFixed(1) + " MB"}` : ""}`;
-      card.querySelector("p").replaceChildren(m);
-    } catch (e) { /* dosya yok: istek düğmesi kalır */ }
+  // PDF kartları: sayfanın dilinde dosya yoksa sunucuda ara; yoksa veya boşsa bilgi penceresi aç
+  const pdfNotice = () => {
+    let box = document.querySelector(".pdf-dialog");
+    if (!box) {
+      box = document.createElement("dialog");
+      box.className = "pdf-dialog";
+      box.setAttribute("aria-labelledby", "pdf-dialog-title");
+      box.innerHTML = `<h2 id="pdf-dialog-title">${C.pdf.failTitle}</h2><p>${C.pdf.failText}</p><button type="button" autofocus>${C.pdf.ok}</button>`;
+      box.addEventListener("click", (e) => { if (e.target === box || e.target.closest("button")) box.close(); });
+      document.body.appendChild(box);
+    }
+    box.showModal();
   };
-  const cards = document.querySelectorAll(".pdf-card[data-pdf]");
-  if (C && cards.length && location.protocol.startsWith("http") && !window.PV && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) { io.unobserve(x.target); findPdf(x.target); } }), { rootMargin: "300px" });
-    cards.forEach((c) => io.observe(c));
-  }
+  const pdfExists = async (url) => {
+    try {
+      const r = await fetch(url, { method: "HEAD", cache: "no-cache" }), size = r.headers.get("content-length");
+      if (!r.ok || !/pdf/.test(r.headers.get("content-type") || "")) return false;
+      if (size !== null) return Number(size) > 100;
+      return (await (await fetch(url)).blob()).size > 100; // sunucu boyut bildirmiyorsa (ör. boş dosya) içeriğe bak
+    } catch (e) { return false; }
+  };
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest?.(".pdf-card[data-pdf] .pdf-act > *");
+    if (!C || !btn || btn.disabled) return;
+    e.preventDefault();
+    const name = btn.closest(".pdf-card").dataset.pdf;
+    btn.disabled = true;
+    let found = "";
+    if (!window.PV) for (const l of new Set([C.lang, "en", "tr"])) {
+      const url = `${C.root}assets/pdf/${l}/${name}.pdf`;
+      if (await pdfExists(url)) { found = url; break; }
+    }
+    btn.disabled = false;
+    if (!found) { pdfNotice(); return; }
+    const a = document.createElement("a");
+    a.href = found;
+    a.download = `${name}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
   // WhatsApp formu, kaydırma animasyonu, header gizleme ve yukarı çık butonu
   ["whatsapp.js", "reveal.js", "scroll-ui.js"].forEach((name) => {
     const s = document.createElement("script");

@@ -8,7 +8,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), C = path.join(__dirname, "content");
-const SITE = "https://cekamezbaha.com", V = "2026122803", TODAY = "2026-12-27";
+const SITE = "https://cekamezbaha.com", V = "2026122804", TODAY = "2026-12-27";
 const { LANGS, LANG, NAV, CATS, FOOT, PDF } = require("./i18n-nav.js");
 const PAGES = JSON.parse(fs.readFileSync(__dirname + "/pages.json", "utf8"));
 const IMGS = JSON.parse(fs.readFileSync(C + "/images.json", "utf8"));
@@ -135,19 +135,20 @@ const card = (l, p, h = "h3") => `<article class="pr-card">
 <div class="pr-card-act">${addBtn(p, D[l].site.ui)}<a class="hm-btn hm-btn-ghost" href="${p.url}" aria-label="${esc(D[l].site.ui.inspect + ": " + p.name)}">${ARROW}</a></div></div>
 </article>`;
 /* PDF kartı. Dosya: assets/pdf/<dil>/<ad>.pdf (ek dosyalar <ad>-2.pdf …). Ad her dilde aynıdır: sayfanın Türkçe adresinin son parçası.
- * Kendi dilinde yoksa İngilizce, sonra Türkçe dosya gösterilir; hiçbiri yoksa "Doküman isteyin" düğmesi çıkar.
- * Derleme yapılmadan sunucuya yalnızca PDF yüklenirse assets/js/footer.js dosyayı sayfa açıldığında bulur. */
+ * Kendi dilinde yoksa İngilizce, sonra Türkçe dosya gösterilir; hiçbiri yoksa düğme yine "PDF indir" olur.
+ * Kendi dilinde PDF yokken düğmeye basılınca assets/js/footer.js dosyayı sunucuda arar (derlemeden sonra yüklenmiş olabilir);
+ * bulamazsa veya dosya boşsa "Şu anda indirilemiyor" penceresini açar. */
 const PDFS = {}; // ad → sayfa (liste dosyası için)
-const pdfFiles = (l, name) => ["", "-2", "-3", "-4", "-5"].map((n) => `assets/pdf/${l}/${name}${n}.pdf`).filter((f) => fs.existsSync(`${ROOT}/${f}`));
+const pdfFiles = (l, name) => ["", "-2", "-3", "-4", "-5"].map((n) => `assets/pdf/${l}/${name}${n}.pdf`).filter((f) => fs.existsSync(`${ROOT}/${f}`) && fs.statSync(`${ROOT}/${f}`).size > 100); // boş dosya yok sayılır
 const pdfName = (url) => url.replace(/\/$/, "").split("/").pop();
 const PDF_ICON = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11.5v6m0 0 2.5-2.5M12 17.5 9.5 15"/></svg>';
 function pdfCard(l, name, label, title) {
   PDFS[name] = PDFS[name] || label;
   const src = [l, "en", "tr"].find((x) => pdfFiles(x, name).length), files = src ? pdfFiles(src, name) : [];
   const size = (f) => { const b = fs.statSync(`${ROOT}/${f}`).size; return b < 1e6 ? `${Math.max(1, Math.round(b / 1e3))} KB` : `${(b / 1e6).toFixed(1)} MB`; };
-  const own = src === l ? "" : ` data-pdf="${`assets/pdf/${l}/${name}.pdf`}" data-pdf-label="${PDF.download[l]}" data-pdf-lang="${LANG[l].name}"`;
+  const own = src === l ? "" : ` data-pdf="${name}"`;
   const btn = files.map((f, i) => `<a class="hm-btn hm-btn-red" href="{R}${f}?v=${fs.statSync(`${ROOT}/${f}`).size}" download target="_blank" rel="noopener">${PDF.download[l]}${files.length > 1 ? ` ${i + 1}` : ""}</a>`).join("");
-  return `<div class="pdf-card"${own}><span class="pdf-ico">${PDF_ICON}</span><div class="pdf-txt"><h2>${title || PDF.title[l]}</h2><p>${files.length ? `${label}<span class="pdf-meta" dir="ltr">PDF · <bdi>${LANG[src].name}</bdi> · ${files.map(size).join(" + ")}</span>` : PDF.none[l]}</p></div><div class="pdf-act">${btn || `<button type="button" class="hm-btn hm-btn-ghost" data-wa-open data-wa-topic="${esc(plainText(label))} (PDF)">${PDF.ask[l]}</button>`}</div></div>`;
+  return `<div class="pdf-card"${own}><span class="pdf-ico">${PDF_ICON}</span><div class="pdf-txt"><h2>${title || PDF.title[l]}</h2><p>${label}${files.length ? `<span class="pdf-meta" dir="ltr">PDF · <bdi>${LANG[src].name}</bdi> · ${files.map(size).join(" + ")}</span>` : ""}</p></div><div class="pdf-act">${btn || `<button type="button" class="hm-btn hm-btn-red">${PDF.download[l]}</button>`}</div></div>`;
 }
 const quoteBox = (l, name, p) => { const { ui, cart } = D[l].site; return `<section class="pr-sec pr-quote"><div class="container"><div class="pr-quote-box">
 <div><h2>${ui.quoteTitle}</h2><p>${ui.quoteText}</p><div class="hm-actions">${p ? addBtn(p, ui, "hm-btn-white") : `<a class="hm-btn hm-btn-white" href="${PAGES.cart[l]}">${ui.goList}${ARROW}</a>`}<button type="button" class="hm-btn hm-btn-line" data-wa-open data-wa-topic="${esc(name)}">${WA}<span>${ui.waAsk}</span></button></div></div>
@@ -351,7 +352,7 @@ function corePages(l) {
   const { PAGES: LIST, walk } = require("./pages-i18n.js"), src = json(C + "/_pages.en.json"), tr = json(`${C}/${l}/pages.json`), M = {};
   for (const p of LIST) src[p].forEach((t, i) => { M[t] = tr[p][i]; });
   for (const p of LIST) {
-    const url = PAGES[CORE[p]][l]; let h = read(`${ROOT}/en/${p}.html`), miss = 0;
+    const url = PAGES[CORE[p]][l]; let h = read(`${ROOT}/en/${p}.html`).replace(/\s*<!-- build:(pdf|markets) -->[\s\S]*?<!-- \/build:\1 -->/g, ""), miss = 0;
     h = walk(h, (t) => { const k = t.replace(/\s+/g, " "); if (M[k] === undefined) { miss++; return t; } return M[k]; });
     h = h.replace(/<html lang="en"/, `<html lang="${LANG[l].html}"`).replace(/content="en_US"/, `content="${LANG[l].og}"`)
       .replace(/"inLanguage": ?"en[^"]*"/g, `"inLanguage": "${LANG[l].html}"`)
@@ -412,7 +413,7 @@ const pick = (o, l) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, 
 for (const l of ready) {
   const p = D[l].products, data = { lang: l, langs: ready.map((x) => ({ id: x, name: LANG[x].name, code: LANG[x].code, html: LANG[x].html, hreflang: LANG[x].hreflang, base: LANG[x].base, flag: LANG[x].flag })),
     pages: Object.fromEntries(["home", "about", "products", "refs", "gallery", "blog", "contact", "cart", "privacy"].map((k) => [k, PAGES[k][l]])),
-    nav: pick(NAV, l), foot: pick(FOOT, l), cats: CATS.map((c) => ({ url: PAGES[c.key][l], icon: c.icon, title: c.title[l], desc: c.desc[l] })),
+    nav: pick(NAV, l), foot: pick(FOOT, l), pdf: pick(PDF, l), cats: CATS.map((c) => ({ url: PAGES[c.key][l], icon: c.icon, title: c.title[l], desc: c.desc[l] })),
     featured: FEATURED.map((k) => ({ url: p[k].url, title: p[k].name })), markets: D[l].markets.map((m) => [m.country, m.url]), cart: D[l].site.cartJs };
   fs.writeFileSync(`${ROOT}/assets/js/i18n/${l}.js`, `/* _src/build.js üretir; elle düzenlemeyin */\nwindow.CEKA=${JSON.stringify(data)};\n`);
 }

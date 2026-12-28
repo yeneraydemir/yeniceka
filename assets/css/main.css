@@ -3253,3 +3253,29 @@ body .t6m1xc { overflow-wrap: anywhere; hyphens: auto; }
 body .h7p3wn, body .qx7a-hero { padding-top: clamp(128px, 12vw, 160px); }
 .jrx4n a { color: inherit; }
 .jrx4n a:hover { color: var(--accent-color); }
+
+/* ===== PDF katalog / teknik doküman kartı (_src/build.js → pdfCard) ===== */
+.pdf-card { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 20px 24px 20px 20px; border-radius: 44px; background: var(--mist); }
+[dir="rtl"] .pdf-card { padding: 20px 20px 20px 24px; }
+.pdf-ico { flex: 0 0 auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--accent-color); color: #fff; }
+.pdf-txt { flex: 1 1 220px; min-width: 0; }
+body .pdf-card .pdf-txt h2 { margin: 0 0 4px; font: 800 1.2rem/1.25 var(--heading-font); letter-spacing: -.015em; color: var(--ink); }
+.pdf-card p { margin: 0; font-size: .97rem; line-height: 1.5; color: var(--text-muted); }
+.pdf-meta { display: block; margin-top: 2px; font-size: .88rem; font-weight: 600; }
+[dir="rtl"] .pdf-meta { text-align: right; }
+.pdf-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.pdf-card .hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 22px; border: 1.5px solid transparent; border-radius: 999px; background: none; font: 700 .97rem/1.2 var(--default-font); cursor: pointer; transition: background-color .2s, color .2s; }
+.pdf-card .hm-btn-red { background: var(--accent-color); color: #fff; }
+.pdf-card .hm-btn-red:hover { background: #8c0d18; color: #fff; }
+.pdf-card .hm-btn-ghost { border-color: #c5cedb; color: var(--ink); }
+.pdf-card .hm-btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.t4n7q9 + .pdf-card { margin-top: 18px; }
+.pr .pdf-sec { padding-block: 22px 0; }
+.pdf-sec-page { padding: 40px 0; }
+.pdf-sec-page .pdf-card { background: #fff; box-shadow: inset 0 0 0 1px #dfe4ec; }
+@media (max-width: 575.98px) {
+    .pdf-card, [dir="rtl"] .pdf-card { padding: 18px; border-radius: 36px; }
+    .pdf-ico { width: 54px; height: 54px; }
+    .pdf-txt { flex-basis: 160px; }
+    .pdf-act, .pdf-card .hm-btn { width: 100%; }
+}

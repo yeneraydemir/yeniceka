@@ -8,8 +8,8 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), C = path.join(__dirname, "content");
-const SITE = "https://cekamezbaha.com", V = "2026122802", TODAY = "2026-12-27";
-const { LANGS, LANG, NAV, CATS, FOOT } = require("./i18n-nav.js");
+const SITE = "https://cekamezbaha.com", V = "2026122803", TODAY = "2026-12-27";
+const { LANGS, LANG, NAV, CATS, FOOT, PDF } = require("./i18n-nav.js");
 const PAGES = JSON.parse(fs.readFileSync(__dirname + "/pages.json", "utf8"));
 const IMGS = JSON.parse(fs.readFileSync(C + "/images.json", "utf8"));
 const P0 = { ...require("./content/tr/products-a.js"), ...require("./content/tr/products-b.js") };
@@ -134,6 +134,21 @@ const card = (l, p, h = "h3") => `<article class="pr-card">
 <div class="pr-card-body"><${h}><a href="${p.url}">${p.name}</a></${h}><p>${p.desc}</p>
 <div class="pr-card-act">${addBtn(p, D[l].site.ui)}<a class="hm-btn hm-btn-ghost" href="${p.url}" aria-label="${esc(D[l].site.ui.inspect + ": " + p.name)}">${ARROW}</a></div></div>
 </article>`;
+/* PDF kartı. Dosya: assets/pdf/<dil>/<ad>.pdf (ek dosyalar <ad>-2.pdf …). Ad her dilde aynıdır: sayfanın Türkçe adresinin son parçası.
+ * Kendi dilinde yoksa İngilizce, sonra Türkçe dosya gösterilir; hiçbiri yoksa "Doküman isteyin" düğmesi çıkar.
+ * Derleme yapılmadan sunucuya yalnızca PDF yüklenirse assets/js/footer.js dosyayı sayfa açıldığında bulur. */
+const PDFS = {}; // ad → sayfa (liste dosyası için)
+const pdfFiles = (l, name) => ["", "-2", "-3", "-4", "-5"].map((n) => `assets/pdf/${l}/${name}${n}.pdf`).filter((f) => fs.existsSync(`${ROOT}/${f}`));
+const pdfName = (url) => url.replace(/\/$/, "").split("/").pop();
+const PDF_ICON = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11.5v6m0 0 2.5-2.5M12 17.5 9.5 15"/></svg>';
+function pdfCard(l, name, label, title) {
+  PDFS[name] = PDFS[name] || label;
+  const src = [l, "en", "tr"].find((x) => pdfFiles(x, name).length), files = src ? pdfFiles(src, name) : [];
+  const size = (f) => { const b = fs.statSync(`${ROOT}/${f}`).size; return b < 1e6 ? `${Math.max(1, Math.round(b / 1e3))} KB` : `${(b / 1e6).toFixed(1)} MB`; };
+  const own = src === l ? "" : ` data-pdf="${`assets/pdf/${l}/${name}.pdf`}" data-pdf-label="${PDF.download[l]}" data-pdf-lang="${LANG[l].name}"`;
+  const btn = files.map((f, i) => `<a class="hm-btn hm-btn-red" href="{R}${f}?v=${fs.statSync(`${ROOT}/${f}`).size}" download target="_blank" rel="noopener">${PDF.download[l]}${files.length > 1 ? ` ${i + 1}` : ""}</a>`).join("");
+  return `<div class="pdf-card"${own}><span class="pdf-ico">${PDF_ICON}</span><div class="pdf-txt"><h2>${title || PDF.title[l]}</h2><p>${files.length ? `${label}<span class="pdf-meta" dir="ltr">PDF · <bdi>${LANG[src].name}</bdi> · ${files.map(size).join(" + ")}</span>` : PDF.none[l]}</p></div><div class="pdf-act">${btn || `<button type="button" class="hm-btn hm-btn-ghost" data-wa-open data-wa-topic="${esc(plainText(label))} (PDF)">${PDF.ask[l]}</button>`}</div></div>`;
+}
 const quoteBox = (l, name, p) => { const { ui, cart } = D[l].site; return `<section class="pr-sec pr-quote"><div class="container"><div class="pr-quote-box">
 <div><h2>${ui.quoteTitle}</h2><p>${ui.quoteText}</p><div class="hm-actions">${p ? addBtn(p, ui, "hm-btn-white") : `<a class="hm-btn hm-btn-white" href="${PAGES.cart[l]}">${ui.goList}${ARROW}</a>`}<button type="button" class="hm-btn hm-btn-line" data-wa-open data-wa-topic="${esc(name)}">${WA}<span>${ui.waAsk}</span></button></div></div>
 <div class="pr-quote-info"><h3>${ui.infoNeeded}</h3><ul>${ui.infoList.map((x) => `<li>${CHECK}${x}</li>`).join("")}</ul></div>
@@ -177,7 +192,7 @@ ${addBtn(p, ui)}
 <ol class="hm-steps pr-steps">${stages.map((s, i) => `<li${s.n === p.stage ? ' class="is-here" aria-current="step"' : ""}><a href="${PAGES[p.cat][l]}#asama-${s.n}">${s.t}</a></li>`).join("")}</ol>
 </div></div></section>
 <section class="pr-sec"><div class="container pr-spec-grid">
-<div><h2>${ui.specs}</h2><div class="t4n7q9"><table><thead><tr><th scope="col">${ui.specName}</th><th scope="col">${ui.specValue}</th></tr></thead><tbody>${specs.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>
+<div><h2>${ui.specs}</h2><div class="t4n7q9"><table><thead><tr><th scope="col">${ui.specName}</th><th scope="col">${ui.specValue}</th></tr></thead><tbody>${specs.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table></div>${pdfCard(l, pdfName(products === D.tr.products ? p.url : D.tr.products[p.key].url), p.name)}</div>
 <div class="pr-material"><h2>${ui.material}</h2><p>${ui.materialText}</p><h3>${ui.processTitle}</h3><ol class="pr-process">${ui.process.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ol></div>
 </div></section>
 ${extra.length ? `<section class="pr-sec pr-extra"><div class="container"><h2>${ui.gallery}</h2><div class="pr-extra-grid">${extra.map(([f, c]) => { const s = f.replace(".webp", "-600.webp"), src = fs.existsSync(ROOT + "/assets/img/" + s) ? s : f; return `<figure><img src="{R}assets/img/${src}" alt="${esc(c)}" width="600" height="450" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`; }).join("")}</div></div></section>` : ""}
@@ -205,6 +220,7 @@ ${crumbs(l, [[ui.products, PAGES.products[l]]], lg.crumb)}
 <div class="pr-stages"><div class="container"><h2 class="visually-hidden">${ui.stagesTitle}</h2>
 ${stages.map((s, i) => `<section class="pr-stage" id="asama-${s.n}"><header><span class="pr-num" aria-hidden="true">${i + 1}</span><div><h2>${s.t}</h2><p>${s.d}</p></div></header><div class="pr-grid">${s.items.map((p) => card(l, p)).join("\n")}</div></section>`).join("\n")}
 </div></div>
+<section class="pr-sec pdf-sec"><div class="container">${pdfCard(l, pdfName(PAGES[c].tr), cat.title)}</div></section>
 <section class="pr-sec pr-guide"><div class="container"><h2>${ui.guideTitle}</h2><div class="t4n7q9 pr-guide-table"><table><thead><tr>${ui.guideCols.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${cat.guide.map((r) => `<tr>${r.map((x, i) => `<td data-label="${esc(ui.guideCols[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div></section>
 ${blocks.length ? `<section class="pr-sec pr-blocks"><div class="container"><div class="pr-blocks-in">${blocks.map(([t, x]) => (t === "li" ? `<p>${x}</p>` : `<${t}>${x}</${t}>`)).join("\n")}</div></div></section>` : ""}
 ${faqHtml(cat.faq, ui)}
@@ -228,6 +244,7 @@ function indexPage(l) {
 <section class="pr-hero pr-hero-cat"><div class="container">${crumbs(l, [], ix.crumb)}<h1>${ix.h1}</h1><p class="pr-lead">${ix.lead}</p></div></section>
 <section class="pr-sec pr-index"><div class="container">${catCards(l, "", T)}</div></section>
 ${CATS.map((c) => `<section class="pr-sec pr-list" id="${c.key}"><div class="container"><div class="hm-head hm-head-split"><div><h2>${site.cats[c.key].title}</h2></div><div class="hm-actions"><a class="hm-btn hm-btn-ghost" href="${PAGES[c.key][l]}">${ui.inspect.length < 40 ? site.cats[c.key].title : ui.viewAll}${ARROW}</a></div></div><ul class="pr-rows">${catList(l, c.key).filter((p) => p.cat === c.key).map((p) => `<li><a href="${p.url}">${picture(p.key + "-1", "72px", "")}<span>${p.name}</span></a><button type="button" class="pr-plus" data-cart-add data-id="${p.key}" data-name="${esc(p.name)}" aria-label="${esc(ui.add + ": " + p.name)}">${PLUS}<span data-label class="visually-hidden">${ui.add}</span></button></li>`).join("")}</ul></div></section>`).join("\n")}
+<section class="pr-sec pdf-sec"><div class="container">${pdfCard(l, "genel-katalog", "Ceka Mezbaha", PDF.general[l])}</div></section>
 ${quoteBox(l, ix.crumb)}
 </main>`;
   const all = Object.values(D[l].products);
@@ -379,6 +396,13 @@ function sacrificialParts(l, h) {
   return /urun\.css/.test(h) ? h : h.replace(/(<link rel="stylesheet" href="[^"]*main\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="${R}assets/css/urun.css?v=${V}">`);
 }
 
+function facilityPdf(l, key, h) {
+  const url = PAGES[key][l], R = relRoot(url), label = strip((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "");
+  h = h.replace(/\s*<!-- build:pdf -->[\s\S]*?<!-- \/build:pdf -->/, "");
+  const block = `\n<!-- build:pdf -->\n<section class="pdf-sec pdf-sec-page"><div class="container">${pdfCard(l, pdfName(PAGES[key].tr), label).replace(/\{R\}/g, R)}</div></section>\n<!-- /build:pdf -->`;
+  return h.replace(/\s*<section class="(?:ct7k3n|seo9-faq)"/, (m) => block + m);
+}
+
 /* ---------- Üretim ---------- */
 const NEW = []; // site haritasına bugünün tarihiyle girecek adresler
 const out = (url, html, map = true) => { write(url, html); if (map) NEW.push(url); };
@@ -420,9 +444,15 @@ walkDir(ROOT).forEach(touch);
 for (const l of ["fr", "id"]) if (ready.includes(l)) { corePages(l); for (const p in CORE) NEW.push(PAGES[CORE[p]][l]); }
 for (const l of ready) if (D[l].posts.length) { blogIndex(l); NEW.push(PAGES.blog[l]); }
 for (const l of ready) { const f = fileOf(PAGES.home[l]); fs.writeFileSync(f, homeParts(l, read(f))); if (PAGES.facility_sacrificial[l]) { const q = fileOf(PAGES.facility_sacrificial[l]); fs.writeFileSync(q, sacrificialParts(l, read(q))); } }
+for (const l of ready) for (const k of ["facility_small", "facility_industrial", "facility_sacrificial"]) if (PAGES[k][l]) { const f = fileOf(PAGES[k][l]); fs.writeFileSync(f, facilityPdf(l, k, read(f))); }
 walkDir(ROOT).forEach(touch); // yeni üretilen çekirdek sayfaların hreflang etiketleri
 // 4) Teklif formu ürün listesi
 fs.writeFileSync(ROOT + "/api/urunler.json", JSON.stringify(Object.values(D.tr.products).map((p) => ({ id: p.key, name: p.name })), null, 1));
+// PDF adları listesi (hangi dosya hangi sayfada, hangi dilde var)
+const PDFPAGE = Object.fromEntries([...Object.values(D.tr.products).map((p) => [pdfName(p.url), p.url]), ...CATS.map((c) => [pdfName(PAGES[c.key].tr), PAGES[c.key].tr]), ...["facility_small", "facility_industrial", "facility_sacrificial"].map((k) => [pdfName(PAGES[k].tr), PAGES[k].tr]), ["genel-katalog", PAGES.products.tr]]);
+const order = ["genel-katalog", ...CATS.map((c) => pdfName(PAGES[c.key].tr)), ...["facility_small", "facility_industrial", "facility_sacrificial"].map((k) => pdfName(PAGES[k].tr))], names = [...order, ...Object.keys(PDFPAGE).filter((n) => !order.includes(n))];
+fs.writeFileSync(__dirname + "/PDF-LISTESI.md", `# PDF dosya adları\n\nPDF'i \`assets/pdf/<dil>/\` klasörüne aşağıdaki adla koyun. Ad bütün dillerde aynıdır, yalnızca klasör değişir\n(tr, en, ru, ar, ben, fr, id). İkinci dosya için sonuna -2 ekleyin (ör. \`klasik-kesim-hucresi-2.pdf\`).\nBu listeyi \`node _src/build.js\` yeniler.\n\n| Dosya adı | Türkçe sayfa | ${LANGS.join(" | ")} |\n|---|---|${LANGS.map(() => ":-:").join("|")}|\n${names.map((n) => `| ${n}.pdf | ${PDFPAGE[n]} | ${LANGS.map((l) => (pdfFiles(l, n).length ? "✓" : "")).join(" | ")} |`).join("\n")}\n`);
+for (const l of LANGS) for (const f of fs.existsSync(`${ROOT}/assets/pdf/${l}`) ? fs.readdirSync(`${ROOT}/assets/pdf/${l}`) : []) if (!f.startsWith(".") && !(/\.pdf$/.test(f) && (PDFPAGE[f.slice(0, -4)] || PDFPAGE[f.replace(/-[2-5]\.pdf$/, "")]))) console.log(`UYARI assets/pdf/${l}/${f}: bu ada karşılık gelen sayfa yok (bkz. _src/PDF-LISTESI.md)`);
 // 5) Site haritası
 const old = {}; if (fs.existsSync(ROOT + "/sitemap.xml")) for (const m of read(ROOT + "/sitemap.xml").matchAll(/<loc>https:\/\/cekamezbaha\.com([^<]*)<\/loc>\s*<lastmod>([^<]*)</g)) old[m[1]] = m[2];
 const fresh = new Set([...NEW, ...ready.map((l) => PAGES.home[l])]), urls = walkDir(ROOT).map(urlOf).filter((u) => u !== "/404" && !/content="noindex/.test(read(fileOf(u))));

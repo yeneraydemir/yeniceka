@@ -15,6 +15,13 @@ Statik site (7 dil: tr, en, ru, ar, ben, fr, id) ve teklif formu için tek bir P
 - Menü ve footer metinleri: `_src/i18n-nav.js`. Dil karşılıkları: `_src/pages.json`.
 - CSS veya JS değişince `_src/build.js` içindeki `V` sürümünü artırıp derleyin (dosyalar bir yıl önbellekte kalır).
 
+## PDF katalog eklemek
+
+PDF'i `assets/pdf/<dil>/` klasörüne, `_src/PDF-LISTESI.md` içindeki adla koyun (ör. `assets/pdf/tr/klasik-kesim-hucresi.pdf`,
+İngilizcesi `assets/pdf/en/klasik-kesim-hucresi.pdf`). Sonra `node _src/build.js` çalıştırın. Derleme yapamıyorsanız dosyayı
+sunucuya yüklemeniz yeterlidir; sayfa açıldığında kendiliğinden bulunur. Kendi dilinde PDF yoksa İngilizce, o da yoksa Türkçe
+dosya gösterilir. Hiç PDF yokken ziyaretçi "Doküman isteyin" düğmesini görür.
+
 ## Teklif formunu açmak (sunucuda bir kez)
 
 1. Panelde `teklif@cekamezbaha.com` e-posta hesabını açın.
